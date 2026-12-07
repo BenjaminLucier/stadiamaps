@@ -1,0 +1,7 @@
+[workspace]
+changelog_update = true
+semver_check = true
+# Only feat/fix/perf commits (including `feat!:`) trigger a release PR.
+release_commits = "^(feat|fix|perf)[(!:]"
+# How long to wait for the published crate to appear in the crates.io index.
+publish_timeout = "10m"
