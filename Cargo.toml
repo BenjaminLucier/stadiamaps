@@ -22,8 +22,11 @@ default = ["rustls-tls"]
 rustls-tls = ["reqwest/rustls"]
 # Use the platform TLS implementation (via reqwest's `native-tls` feature).
 native-tls = ["reqwest/native-tls"]
+# Conversions to and from `geo-types`.
+geo = ["dep:geo-types"]
 
 [dependencies]
+geo-types = { version = "0.7.21", optional = true }
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "http2"] }
 secrecy = "0.10.3"
 serde = { version = "1.0.229", features = ["derive"] }

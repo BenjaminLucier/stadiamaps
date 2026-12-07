@@ -1,7 +1,12 @@
 //! Unofficial async Rust client for the [Stadia Maps](https://stadiamaps.com) API.
 
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
 mod client;
 mod error;
+#[cfg(feature = "geo")]
+#[cfg_attr(docsrs, doc(cfg(feature = "geo")))]
+pub mod geo;
 pub mod geocoding;
 pub mod geospatial;
 #[allow(
