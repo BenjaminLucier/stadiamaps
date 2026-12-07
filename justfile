@@ -19,6 +19,10 @@ test:
     cargo nextest run --all-features --locked --no-tests=pass
     cargo test --doc --all-features --locked
 
+# Regenerate src/models/ from the vendored spec. Needs Docker, yq and jq.
+generate:
+    ./codegen/generate.sh
+
 # Download the latest API spec. Follow with `just generate` and review both diffs.
 spec-update:
     curl --fail --silent --show-error --output spec/openapi.yaml https://api.stadiamaps.com/openapi.yaml

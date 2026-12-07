@@ -1,0 +1,47 @@
+{{#models}}
+{{#model}}
+{{#isEnum}}
+crate::string_enum::string_enum! {
+    {{#description}}
+    /// {{{.}}}
+    {{/description}}
+    pub enum {{{classname}}} {
+        {{#allowableValues}}
+        {{#enumVars}}
+        {{{name}}} = "{{{value}}}",
+        {{/enumVars}}
+        {{/allowableValues}}
+    }
+}
+{{/isEnum}}
+{{^isEnum}}
+use crate::models;
+
+{{#description}}
+/// {{{.}}}
+{{/description}}
+#[derive(Clone, Debug, {{^hasRequired}}Default, {{/hasRequired}}PartialEq, serde::Serialize, serde::Deserialize)]
+#[non_exhaustive]
+pub struct {{{classname}}} {
+{{#vars}}
+    {{#description}}
+    /// {{{.}}}
+    {{/description}}
+    #[serde(rename = "{{{baseName}}}"{{^required}}, default, skip_serializing_if = "Option::is_none"{{/required}})]
+    pub {{{name}}}: {{^required}}Option<{{/required}}{{#vendorExtensions.x-rust-type}}{{{.}}}{{/vendorExtensions.x-rust-type}}{{^vendorExtensions.x-rust-type}}{{{dataType}}}{{/vendorExtensions.x-rust-type}}{{^required}}>{{/required}},
+{{/vars}}
+}
+
+impl {{{classname}}} {
+    /// Creates a value from its required fields; every optional field is `None`.
+    pub fn new({{#requiredVars}}{{{name}}}: {{#vendorExtensions.x-rust-type}}{{{.}}}{{/vendorExtensions.x-rust-type}}{{^vendorExtensions.x-rust-type}}{{{dataType}}}{{/vendorExtensions.x-rust-type}}{{^-last}}, {{/-last}}{{/requiredVars}}) -> Self {
+        Self {
+            {{#vars}}
+            {{{name}}}{{^required}}: None{{/required}},
+            {{/vars}}
+        }
+    }
+}
+{{/isEnum}}
+{{/model}}
+{{/models}}
