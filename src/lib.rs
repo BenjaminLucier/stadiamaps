@@ -2,6 +2,7 @@
 
 mod client;
 mod error;
+pub mod geocoding;
 pub mod geospatial;
 #[allow(
     missing_docs,
@@ -18,6 +19,7 @@ mod string_enum;
 
 pub use client::{Client, ClientBuilder, DEFAULT_BASE_URL, EU_BASE_URL};
 pub use error::{Error, Result};
+pub use geocoding::GeocodingApi;
 pub use geospatial::GeospatialApi;
 
 /// The `reqwest` version this crate is built on, for matching on [`Error::Http`].
