@@ -14,6 +14,7 @@ pub mod geospatial;
     reason = "generated from the spec, which doesn't describe every field"
 )]
 pub mod models;
+pub mod polyline;
 mod query;
 mod string_enum;
 
