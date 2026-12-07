@@ -16,12 +16,14 @@ pub mod geospatial;
 pub mod models;
 pub mod polyline;
 mod query;
+pub mod routing;
 mod string_enum;
 
 pub use client::{Client, ClientBuilder, DEFAULT_BASE_URL, EU_BASE_URL};
 pub use error::{Error, Result};
 pub use geocoding::GeocodingApi;
 pub use geospatial::GeospatialApi;
+pub use routing::RoutingApi;
 
 /// The `reqwest` version this crate is built on, for matching on [`Error::Http`].
 pub use reqwest;

@@ -69,7 +69,7 @@ pub struct MapMatchRequest {
     pub begin_time: Option<i64>,
     /// A list of durations (in seconds) between each successive pair of points in a polyline.
     #[serde(rename = "durations", default, skip_serializing_if = "Option::is_none")]
-    pub durations: Option<i64>,
+    pub durations: Option<Vec<i64>>,
     /// If true, the input timestamps or durations should be used when computing elapsed time for each edge along the matched path rather than the routing algorithm estimates.
     #[serde(
         rename = "use_timestamps",

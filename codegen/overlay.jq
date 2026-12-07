@@ -83,6 +83,12 @@ def has_nullable_items:
 # Query types: src/geocoding.rs writes these by hand, for GET and bulk requests alike.
 | .components.schemas |= with_entries(select(.key | test("^(search|reverse)[A-Z]|^bulkSearchRequest$") | not))
 
+# Described as a list of durations, but typed as one integer (spec 11.1.0; not verified live).
+| check(.components.schemas.mapMatchRequest.allOf[3].properties.durations.type == "integer";
+    "mapMatchRequest.durations changed; its fix may be obsolete")
+| .components.schemas.mapMatchRequest.allOf[3].properties.durations
+    |= (.type = "array" | .items = {type: "integer"})
+
 # Shapes JSON Schema can express and the generator can't.
 | .components.schemas.HeightResponse.properties.height."x-rust-type" = "Vec<Option<f64>>"
 | .components.schemas.HeightResponse.properties.range_height."x-rust-type" = "Vec<(f64, Option<f64>)>"
