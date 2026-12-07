@@ -1,4 +1,36 @@
 //! Unofficial async Rust client for the [Stadia Maps](https://stadiamaps.com) API.
+//!
+//! ```no_run
+//! use stadiamaps::geocoding::{Layer, SearchRequest};
+//! use stadiamaps::{Client, GeocodingApi};
+//!
+//! # async fn run() -> Result<(), Box<dyn std::error::Error>> {
+//! let client = Client::new(std::env::var("STADIA_MAPS_API_KEY")?)?;
+//!
+//! let request = SearchRequest::new("Tallinn").layers([Layer::Locality]).size(5);
+//! for feature in client.search_v2(&request).await?.features {
+//!     println!("{}: {:?}", feature.properties.name, feature.coordinate());
+//! }
+//! # Ok(()) }
+//! ```
+//!
+//! [`Client`] has one method per operation, grouped into three traits:
+//!
+//! - [`GeocodingApi`]: search, autocomplete, reverse geocoding and place details ([`geocoding`]).
+//! - [`RoutingApi`]: directions, matrices, isochrones and map matching ([`routing`]).
+//! - [`GeospatialApi`]: elevation and time zones ([`geospatial`]).
+//!
+//! Depend on the traits rather than on [`Client`] to pass a fake in tests;
+//! [`GeocodingApi`] shows how.
+//!
+//! The types in [`models`] are generated from Stadia's `OpenAPI` spec. They are `non_exhaustive`:
+//! create them with `new`, then set the optional fields.
+//!
+//! # Features
+//!
+//! - `rustls-tls` (default): TLS with rustls.
+//! - `native-tls`: TLS with the platform's library.
+//! - `geo`: conversions to and from `geo-types`.
 
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
@@ -34,3 +66,8 @@ pub use routing::RoutingApi;
 pub use reqwest;
 /// The `secrecy` version used for the API key.
 pub use secrecy;
+
+/// Compiles the code in the README.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;
