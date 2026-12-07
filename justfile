@@ -18,3 +18,11 @@ lint:
 test:
     cargo nextest run --all-features --locked --no-tests=pass
     cargo test --doc --all-features --locked
+
+# Download the latest API spec. Follow with `just generate` and review both diffs.
+spec-update:
+    curl --fail --silent --show-error --output spec/openapi.yaml https://api.stadiamaps.com/openapi.yaml
+
+# Fail if Stadia Maps has published a different spec from the vendored one.
+spec-drift:
+    curl --fail --silent --show-error https://api.stadiamaps.com/openapi.yaml | diff -u spec/openapi.yaml -
