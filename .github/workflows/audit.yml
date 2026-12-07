@@ -1,0 +1,35 @@
+name: Audit
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  advisories:
+    name: cargo-deny advisories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+        with:
+          command: check advisories
+
+  # Fails when Stadia Maps has published a new spec. `just spec-update` and `just generate` pick it up.
+  spec-drift:
+    name: spec drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the vendored spec with the published one
+        shell: bash
+        run: |
+          curl --fail --silent --show-error https://api.stadiamaps.com/openapi.yaml \
+            | diff -u spec/openapi.yaml -
