@@ -1,5 +1,8 @@
 //! Unofficial async Rust client for the [Stadia Maps](https://stadiamaps.com) API.
 
+mod client;
+mod error;
+pub mod geospatial;
 #[allow(
     missing_docs,
     unused_imports,
@@ -10,4 +13,14 @@
     reason = "generated from the spec, which doesn't describe every field"
 )]
 pub mod models;
+mod query;
 mod string_enum;
+
+pub use client::{Client, ClientBuilder, DEFAULT_BASE_URL, EU_BASE_URL};
+pub use error::{Error, Result};
+pub use geospatial::GeospatialApi;
+
+/// The `reqwest` version this crate is built on, for matching on [`Error::Http`].
+pub use reqwest;
+/// The `secrecy` version used for the API key.
+pub use secrecy;
