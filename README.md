@@ -2,6 +2,10 @@ Unofficial Rust client for Stadia Maps. Not affiliated with Stadia Maps; happy t
 
 # stadiamaps
 
+[![crates.io](https://img.shields.io/crates/v/stadiamaps.svg)](https://crates.io/crates/stadiamaps)
+[![docs.rs](https://img.shields.io/docsrs/stadiamaps)](https://docs.rs/stadiamaps)
+[![CI](https://github.com/BenjaminLucier/stadiamaps/actions/workflows/ci.yml/badge.svg)](https://github.com/BenjaminLucier/stadiamaps/actions/workflows/ci.yml)
+
 - All 20 operations of the [Stadia Maps API](https://docs.stadiamaps.com): geocoding (v1 and v2),
   routing, elevation and time zones.
 - Request and response types are generated from Stadia's OpenAPI spec. Enum values added to the API
@@ -71,7 +75,7 @@ async fn look_up(client: &Client) -> stadiamaps::Result<()> {
 }
 ```
 
-There is a runnable program for each of these in [`examples/`](examples).
+There is a runnable program for each of these in [`examples/`](https://github.com/BenjaminLucier/stadiamaps/tree/main/examples).
 
 ## What has been tested
 

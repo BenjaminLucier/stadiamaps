@@ -6,6 +6,8 @@ All notable changes to this crate are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.0](https://github.com/BenjaminLucier/stadiamaps/releases/tag/v0.1.0) - 2026-12-07
+
 ### Added
 
 - `Client`, with the API key in a header, a configurable base URL and the EU endpoint.

@@ -4,8 +4,7 @@ name: Release
 # lets `release` publish to crates.io, tag and create the GitHub release. The trusted publisher on
 # crates.io names this file and the `release` environment, which only deploys from main.
 #
-# Both jobs are skipped while the repository is private, and `publish = false` in Cargo.toml stops a
-# release until it's removed.
+# Both jobs are skipped while the repository is private.
 
 on:
   push:

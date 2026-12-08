@@ -13,8 +13,6 @@ categories = ["api-bindings", "science::geo", "web-programming::http-client"]
 repository = "https://github.com/BenjaminLucier/stadiamaps"
 documentation = "https://docs.rs/stadiamaps"
 include = ["/src", "/examples", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
-# Not on crates.io yet. Remove this line to allow the first release.
-publish = false
 
 [features]
 default = ["rustls-tls"]
