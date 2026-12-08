@@ -73,6 +73,16 @@ async fn look_up(client: &Client) -> stadiamaps::Result<()> {
 
 There is a runnable program for each of these in [`examples/`](examples).
 
+## What has been tested
+
+Every operation is tested against a mock server. These have also been run against the real API:
+search, autocomplete and place details (v1 and v2), routes (both formats), and time zones (v1 and
+v2).
+
+These haven't yet, because they need a higher Stadia Maps plan: reverse geocoding (v1 and v2),
+structured and bulk search, elevation, optimized routes, matrix, isochrone, nearest roads, map
+matching and trace attributes. If a response fails to parse, please open an issue.
+
 ## EU endpoint
 
 To have requests processed in the EU:
