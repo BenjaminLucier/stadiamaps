@@ -24,7 +24,8 @@
 //! [`GeocodingApi`] shows how.
 //!
 //! The types in [`models`] are generated from Stadia's `OpenAPI` spec. They are `non_exhaustive`:
-//! create them with `new`, then set the optional fields.
+//! create them with `new`, then set the optional fields. [`SPEC_VERSION`] is the version of the spec
+//! this release was built from; each release's changelog names it too.
 //!
 //! # Features
 //!
@@ -60,6 +61,7 @@ pub use client::{Client, ClientBuilder, DEFAULT_BASE_URL, EU_BASE_URL};
 pub use error::{Error, Result};
 pub use geocoding::GeocodingApi;
 pub use geospatial::GeospatialApi;
+pub use models::SPEC_VERSION;
 pub use routing::RoutingApi;
 
 /// The `reqwest` version this crate is built on, for matching on [`Error::Http`].

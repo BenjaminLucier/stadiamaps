@@ -9,7 +9,8 @@ Unofficial Rust client for Stadia Maps. Not affiliated with Stadia Maps; happy t
 - All 20 operations of the [Stadia Maps API](https://docs.stadiamaps.com): geocoding (v1 and v2),
   routing, elevation and time zones.
 - Request and response types are generated from Stadia's OpenAPI spec. Enum values added to the API
-  later parse as `Unknown` instead of failing.
+  later parse as `Unknown` instead of failing. `stadiamaps::SPEC_VERSION` is the spec a release was
+  built from, and each release's changelog names it.
 - The API key is sent in a header and never appears in URLs, errors or `Debug` output.
 - Each API is a trait, so your code can be tested without a server.
 
