@@ -2,6 +2,7 @@
 
 use crate::models;
 
+/// Costing options for bicycle routing.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct BicycleCostingOptions {
@@ -50,6 +51,13 @@ pub struct BicycleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub service_factor: Option<f64>,
+    /// A penalty in seconds for entering a road marked for destination access only.
+    #[serde(
+        rename = "destination_only_penalty",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_only_penalty: Option<f64>,
     /// A measure of willingness to take living streets. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without living streets, 0 does not guarantee avoidance of them. The default value is 0 for trucks; 0.1 for other motor vehicles; 0.5 for bicycles; and 0.6 for pedestrians.
     #[serde(
         rename = "use_living_streets",
@@ -81,6 +89,13 @@ pub struct BicycleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_oneways: Option<bool>,
+    /// Allows routing across roads that are marked as under construction.
+    #[serde(
+        rename = "ignore_construction",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ignore_construction: Option<bool>,
     /// A penalty (in seconds) for accessing private roads.
     #[serde(
         rename = "private_access_penalty",
@@ -95,14 +110,14 @@ pub struct BicycleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub alley_penalty: Option<f64>,
-    /// The estimated cost (in seconds) when a rail ferry is encountered. Only applies to costing models that support rail ferries (auto, truck, motorcycle).
+    /// The estimated cost (in seconds) when a rail ferry is encountered. Applies to auto, bus, taxi, and truck costing.
     #[serde(
         rename = "rail_ferry_cost",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub rail_ferry_cost: Option<i64>,
-    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries, and values near 1 will favor them. Note that as some routes may be impossible without rail ferries, 0 does not guarantee avoidance of them. Only applies to auto, truck, and motorcycle costing.
+    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries, and values near 1 will favor them. Note that as some routes may be impossible without rail ferries, 0 does not guarantee avoidance of them. Applies to auto, bus, taxi, and truck costing.
     #[serde(
         rename = "use_rail_ferry",
         default,
@@ -129,7 +144,7 @@ pub struct BicycleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub bicycle_type: Option<models::BicycleType>,
-    /// The average comfortable travel speed (in kph) along smooth, flat roads. The costing will vary the speed based on the surface, bicycle type, elevation change, etc. This value should be the average sustainable cruising speed the cyclist can maintain over the entire route. The default speeds are as follows based on bicycle type:   * Road - 25kph   * Cross - 20kph   * Hybrid - 18kph   * Mountain - 16kph
+    /// The average comfortable travel speed (in kph) along smooth, flat roads. The costing will vary the speed based on the surface, bicycle type, elevation change, etc. This value should be the average sustainable cruising speed the cyclist can maintain over the entire route.  The default speeds are as follows based on bicycle type:   * Road - 25kph   * Cross - 20kph   * Hybrid - 18kph   * Mountain - 16kph
     #[serde(
         rename = "cycling_speed",
         default,
@@ -163,6 +178,13 @@ pub struct BicycleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub bss_return_penalty: Option<i64>,
+    /// Multiplies the cost of carrying the bicycle on steps at 1 km/h.
+    #[serde(
+        rename = "steps_factor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub steps_factor: Option<f64>,
 }
 
 impl BicycleCostingOptions {
@@ -176,11 +198,13 @@ impl BicycleCostingOptions {
             country_crossing_penalty: None,
             service_penalty: None,
             service_factor: None,
+            destination_only_penalty: None,
             use_living_streets: None,
             use_ferry: None,
             ignore_restrictions: None,
             ignore_non_vehicular_restrictions: None,
             ignore_oneways: None,
+            ignore_construction: None,
             private_access_penalty: None,
             alley_penalty: None,
             rail_ferry_cost: None,
@@ -194,6 +218,7 @@ impl BicycleCostingOptions {
             avoid_bad_surfaces: None,
             bss_return_cost: None,
             bss_return_penalty: None,
+            steps_factor: None,
         }
     }
 }

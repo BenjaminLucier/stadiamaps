@@ -13,7 +13,7 @@ pub struct RoutingWaypoint {
     pub lon: f64,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::WaypointType>,
-    /// The preferred direction of travel when starting the route, in integer clockwise degrees from north. North is 0, south is 180, east is 90, and west is 270. Avoid specifying this unless you really know what you're doing. Most use cases for this are better served by `preferred_side`.
+    /// The preferred direction of travel when starting the route, in integer clockwise degrees from north. North is 0, south is 180, east is 90, and west is 270.  Avoid specifying this unless you really know what you're doing. Most use cases for this are better served by `preferred_side`.
     #[serde(rename = "heading", default, skip_serializing_if = "Option::is_none")]
     pub heading: Option<i64>,
     /// The tolerance (in degrees) determining whether a street is considered the same direction.
@@ -30,7 +30,7 @@ pub struct RoutingWaypoint {
         skip_serializing_if = "Option::is_none"
     )]
     pub minimum_reachability: Option<i64>,
-    /// The distance (in meters) to look for candidate edges around the location for purposes of snapping locations to the route graph. If there are no candidates within this distance, the closest candidate within a reasonable search distance will be used. This is subject to clamping by internal limits. This allows the routing engine to match another edge which is NOT the closest to your location, but in within this range. This can be useful if you have other constraints and want to disambiguate, but beware that this can lead to very strange results, particularly if you have specified other parameters like `heading`. This is an advanced feature and should only be used with extreme care.
+    /// The distance (in meters) to look for candidate edges around the location for purposes of snapping locations to the route graph. If there are no candidates within this distance, the closest candidate within a reasonable search distance will be used. This is subject to clamping by internal limits.  This allows the routing engine to match another edge which is NOT the closest to your location, but in within this range. This can be useful if you have other constraints and want to disambiguate, but beware that this can lead to very strange results, particularly if you have specified other parameters like `heading`. This is an advanced feature and should only be used with extreme care.
     #[serde(rename = "radius", default, skip_serializing_if = "Option::is_none")]
     pub radius: Option<i64>,
     /// If true, candidates will be ranked according to their distance from the target location as well as other factors. If false, candidates will only be ranked using their distance from the target.

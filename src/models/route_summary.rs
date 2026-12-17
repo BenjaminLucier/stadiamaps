@@ -23,6 +23,38 @@ pub struct RouteSummary {
     /// The maximum longitude of the bounding box containing the route.
     #[serde(rename = "max_lon")]
     pub max_lon: f64,
+    /// The routing cost computed for the route or leg.
+    #[serde(rename = "cost")]
+    pub cost: f64,
+    /// Whether the route or leg includes a time restriction.
+    #[serde(rename = "has_time_restrictions")]
+    pub has_time_restrictions: bool,
+    /// Whether the route or leg includes a toll road.
+    #[serde(rename = "has_toll")]
+    pub has_toll: bool,
+    /// Whether the route or leg includes a highway.
+    #[serde(rename = "has_highway")]
+    pub has_highway: bool,
+    /// Whether the route or leg includes a ferry.
+    #[serde(rename = "has_ferry")]
+    pub has_ferry: bool,
+    /// Administrative regions visited along the leg, when `admin_crossings` is requested.
+    #[serde(rename = "admins", default, skip_serializing_if = "Option::is_none")]
+    pub admins: Option<Vec<models::AdminRegion>>,
+    /// Administrative boundaries crossed along the leg, included when requested and the leg has multiple regions.
+    #[serde(
+        rename = "admin_crossings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub admin_crossings: Option<Vec<models::RouteSummaryAdminCrossingsInner>>,
+    /// Pairs of a shape index and a floor level, included when the leg has level-change data.
+    #[serde(
+        rename = "level_changes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub level_changes: Option<Vec<Vec<serde_json::Value>>>,
 }
 
 impl RouteSummary {
@@ -34,6 +66,11 @@ impl RouteSummary {
         max_lat: f64,
         min_lon: f64,
         max_lon: f64,
+        cost: f64,
+        has_time_restrictions: bool,
+        has_toll: bool,
+        has_highway: bool,
+        has_ferry: bool,
     ) -> Self {
         Self {
             time,
@@ -42,6 +79,14 @@ impl RouteSummary {
             max_lat,
             min_lon,
             max_lon,
+            cost,
+            has_time_restrictions,
+            has_toll,
+            has_highway,
+            has_ferry,
+            admins: None,
+            admin_crossings: None,
+            level_changes: None,
         }
     }
 }

@@ -5,7 +5,7 @@ use crate::models;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct RouteManeuver {
-    /// The type of route maneuver.  | Code | Type                                | |------|-------------------------------------| | 0    | None                                | | 1    | Start                               | | 2    | Start right                         | | 3    | Start left                          | | 4    | Destination                         | | 5    | Destination right                   | | 6    | Destination left                    | | 7    | Becomes                             | | 8    | Continue                            | | 9    | Slight right                        | | 10   | Right                               | | 11   | Sharp right                         | | 12   | U-turn right                        | | 13   | U-turn left                         | | 14   | Sharp left                          | | 15   | Left                                | | 16   | Slight left                         | | 17   | Ramp straight                       | | 18   | Ramp right                          | | 19   | Ramp left                           | | 20   | Exit right                          | | 21   | Exit left                           | | 22   | Stay straight                       | | 23   | Stay right                          | | 24   | Stay left                           | | 25   | Merge                               | | 26   | Enter roundabout                    | | 27   | Exit roundabout                     | | 28   | Enter ferry                         | | 29   | Exit ferry                          | | 30   | Transit                             | | 31   | Transit transfer                    | | 32   | Transit remain on                   | | 33   | Transit connection start            | | 34   | Transit connection transfer         | | 35   | Transit connection destination      | | 36   | Post-transit connection destination | | 37   | Merge right                         | | 38   | Merge left                          |
+    /// The type of route maneuver.  | Code | Type                                | |------|-------------------------------------| | 0    | None                                | | 1    | Start                               | | 2    | Start right                         | | 3    | Start left                          | | 4    | Destination                         | | 5    | Destination right                   | | 6    | Destination left                    | | 7    | Becomes                             | | 8    | Continue                            | | 9    | Slight right                        | | 10   | Right                               | | 11   | Sharp right                         | | 12   | U-turn right                        | | 13   | U-turn left                         | | 14   | Sharp left                          | | 15   | Left                                | | 16   | Slight left                         | | 17   | Ramp straight                       | | 18   | Ramp right                          | | 19   | Ramp left                           | | 20   | Exit right                          | | 21   | Exit left                           | | 22   | Stay straight                       | | 23   | Stay right                          | | 24   | Stay left                           | | 25   | Merge                               | | 26   | Enter roundabout                    | | 27   | Exit roundabout                     | | 28   | Enter ferry                         | | 29   | Exit ferry                          | | 30   | Transit                             | | 31   | Transit transfer                    | | 32   | Transit remain on                   | | 33   | Transit connection start            | | 34   | Transit connection transfer         | | 35   | Transit connection destination      | | 36   | Post-transit connection destination | | 37   | Merge right                         | | 38   | Merge left                          | | 39   | Enter elevator                      | | 40   | Enter stairs                        | | 41   | Enter escalator                     | | 42   | Enter building                      | | 43   | Exit building                       | | 44   | Change level                        | | 45   | Park vehicle                        |
     #[serde(rename = "type")]
     pub r#type: i64,
     /// The written maneuver instruction.
@@ -18,6 +18,13 @@ pub struct RouteManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub verbal_transition_alert_instruction: Option<String>,
+    /// A brief spoken instruction for the transition.
+    #[serde(
+        rename = "verbal_succinct_transition_instruction",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verbal_succinct_transition_instruction: Option<String>,
     /// Text suitable for use as a verbal navigation alert immediately prior to the maneuver transition.
     #[serde(
         rename = "verbal_pre_transition_instruction",
@@ -58,6 +65,23 @@ pub struct RouteManeuver {
     /// The index into the list of shape points for the end of the maneuver.
     #[serde(rename = "end_shape_index")]
     pub end_shape_index: i64,
+    /// Clockwise degrees from north before the maneuver. Omitted at departure.
+    #[serde(
+        rename = "bearing_before",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bearing_before: Option<i64>,
+    /// Clockwise degrees from north after the maneuver. Omitted at arrival.
+    #[serde(
+        rename = "bearing_after",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bearing_after: Option<i64>,
+    /// Turn lanes on the approach to this maneuver, in left-to-right order as seen by the driver. Included when turn lanes are requested and we have data for at least two lanes on the approach. `active` highlights recommended lanes and `valid` lists usable alternatives. Each lane entry has at most one of these fields. When both are absent, there is no particular "best" lane.
+    #[serde(rename = "lanes", default, skip_serializing_if = "Option::is_none")]
+    pub lanes: Option<Vec<models::RouteManeuverLanesInner>>,
     /// True any portion of the maneuver is subject to a toll.
     #[serde(rename = "toll", default, skip_serializing_if = "Option::is_none")]
     pub toll: Option<bool>,
@@ -85,28 +109,28 @@ pub struct RouteManeuver {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub depart_instruction: Option<i64>,
+    pub depart_instruction: Option<String>,
     /// Text suitable for use as a verbal departure time instruction (typically used in a transit maneuver).
     #[serde(
         rename = "verbal_depart_instruction",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub verbal_depart_instruction: Option<i64>,
+    pub verbal_depart_instruction: Option<String>,
     /// The written arrival time instruction (typically used in a transit maneuver).
     #[serde(
         rename = "arrive_instruction",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub arrive_instruction: Option<i64>,
+    pub arrive_instruction: Option<String>,
     /// Text suitable for use as a verbal departure time instruction (typically used in a transit maneuver).
     #[serde(
         rename = "verbal_arrive_instruction",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub verbal_arrive_instruction: Option<i64>,
+    pub verbal_arrive_instruction: Option<String>,
     /// Public transit info (not currently supported).
     #[serde(
         rename = "transit_info",
@@ -149,6 +173,7 @@ impl RouteManeuver {
             r#type,
             instruction,
             verbal_transition_alert_instruction: None,
+            verbal_succinct_transition_instruction: None,
             verbal_pre_transition_instruction: None,
             verbal_post_transition_instruction: None,
             street_names: None,
@@ -157,6 +182,9 @@ impl RouteManeuver {
             length,
             begin_shape_index,
             end_shape_index,
+            bearing_before: None,
+            bearing_after: None,
+            lanes: None,
             toll: None,
             rough: None,
             gate: None,

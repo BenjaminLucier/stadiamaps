@@ -2,6 +2,7 @@
 
 use crate::models;
 
+/// Costing options for auto, bus, and taxi routing.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct AutoCostingOptions {
@@ -50,6 +51,13 @@ pub struct AutoCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub service_factor: Option<f64>,
+    /// A penalty in seconds for entering a road marked for destination access only.
+    #[serde(
+        rename = "destination_only_penalty",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_only_penalty: Option<f64>,
     /// A measure of willingness to take living streets. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without living streets, 0 does not guarantee avoidance of them. The default value is 0 for trucks; 0.1 for other motor vehicles; 0.5 for bicycles; and 0.6 for pedestrians.
     #[serde(
         rename = "use_living_streets",
@@ -81,6 +89,13 @@ pub struct AutoCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_oneways: Option<bool>,
+    /// Allows routing across roads that are marked as under construction.
+    #[serde(
+        rename = "ignore_construction",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ignore_construction: Option<bool>,
     /// A penalty (in seconds) for accessing private roads.
     #[serde(
         rename = "private_access_penalty",
@@ -95,14 +110,14 @@ pub struct AutoCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub alley_penalty: Option<f64>,
-    /// The estimated cost (in seconds) when a rail ferry is encountered. Only applies to costing models that support rail ferries (auto, truck, motorcycle).
+    /// The estimated cost (in seconds) when a rail ferry is encountered. Applies to auto, bus, taxi, and truck costing.
     #[serde(
         rename = "rail_ferry_cost",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub rail_ferry_cost: Option<i64>,
-    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries, and values near 1 will favor them. Note that as some routes may be impossible without rail ferries, 0 does not guarantee avoidance of them. Only applies to auto, truck, and motorcycle costing.
+    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries, and values near 1 will favor them. Note that as some routes may be impossible without rail ferries, 0 does not guarantee avoidance of them. Applies to auto, bus, taxi, and truck costing.
     #[serde(
         rename = "use_rail_ferry",
         default,
@@ -123,12 +138,59 @@ pub struct AutoCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub ferry_cost: Option<i64>,
-    /// The height of the automobile (in meters).
+    /// If true, avoids routes with cash-only tolls.
+    #[serde(
+        rename = "exclude_cash_only_tolls",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub exclude_cash_only_tolls: Option<bool>,
+    /// A measure of willingness to take track roads. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without track roads, 0 does not guarantee avoidance of them. The default value is 0 for automobiles, busses, and trucks; and 0.5 for all other costing modes.
+    #[serde(
+        rename = "use_tracks",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_tracks: Option<f64>,
+    /// Penalty factor for edges whose speed exceeds the vehicle's top speed.
+    #[serde(
+        rename = "speed_penalty_factor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub speed_penalty_factor: Option<f64>,
+    /// If true changes the cost metric to be quasi-shortest (pure distance-based) costing. This will disable ALL other costing factors.
+    #[serde(rename = "shortest", default, skip_serializing_if = "Option::is_none")]
+    pub shortest: Option<bool>,
+    /// If true, ignores all known closures. This option cannot be set if `location.search_filter.exclude_closures` is also specified.
+    #[serde(
+        rename = "ignore_closures",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ignore_closures: Option<bool>,
+    /// A measure of preference for time vs. distance. Values near 0 (default) optimize for time, while values near 1 optimize for shortest distance.
+    #[serde(
+        rename = "use_distance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_distance: Option<f64>,
+    /// A factor that penalizes the cost of traversing closed edges. The value is a multiplier on the cost of a closed edge; higher values make closed edges less likely to be used.
+    #[serde(
+        rename = "closure_factor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub closure_factor: Option<f64>,
     #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<f64>,
-    /// The width of the automobile (in meters).
     #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<f64>,
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<f64>,
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<f64>,
     /// The estimated cost (in seconds) when a toll booth is encountered.
     #[serde(
         rename = "toll_booth_cost",
@@ -143,20 +205,6 @@ pub struct AutoCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub toll_booth_penalty: Option<i64>,
-    /// If true, avoids routes with cash-only tolls.
-    #[serde(
-        rename = "exclude_cash_only_tolls",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub exclude_cash_only_tolls: Option<bool>,
-    /// Indicates whether or not the path may include unpaved roads. If true, the route is allowed to start and end with unpaved roads, but is not allowed to have them in the middle of the route path. Otherwise they are allowed.
-    #[serde(
-        rename = "exclude_unpaved",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub exclude_unpaved: Option<bool>,
     /// A measure of willingness to take highways. Values near 0 attempt to avoid highways, and values near 1 will favour them. Note that as some routes may be impossible without highways, 0 does not guarantee avoidance of them.
     #[serde(
         rename = "use_highways",
@@ -167,26 +215,16 @@ pub struct AutoCostingOptions {
     /// A measure of willingness to take toll roads. Values near 0 attempt to avoid tolls, and values near 1 will favour them. Note that as some routes may be impossible without tolls, 0 does not guarantee avoidance of them.
     #[serde(rename = "use_tolls", default, skip_serializing_if = "Option::is_none")]
     pub use_tolls: Option<f64>,
-    /// A measure of willingness to take track roads. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without track roads, 0 does not guarantee avoidance of them. The default value is 0 for automobiles, busses, and trucks; and 0.5 for all other costing modes.
+    /// Indicates whether or not the path may include unpaved roads. If true, the route is allowed to start and end with unpaved roads, but is not allowed to have them in the middle of the route path. Otherwise they are allowed.
     #[serde(
-        rename = "use_tracks",
+        rename = "exclude_unpaved",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub use_tracks: Option<f64>,
+    pub exclude_unpaved: Option<bool>,
     /// The top speed (in kph) that the vehicle is capable of travelling.
     #[serde(rename = "top_speed", default, skip_serializing_if = "Option::is_none")]
     pub top_speed: Option<i64>,
-    /// If true changes the cost metric to be quasi-shortest (pure distance-based) costing. This will disable ALL other costing factors.
-    #[serde(rename = "shortest", default, skip_serializing_if = "Option::is_none")]
-    pub shortest: Option<bool>,
-    /// If true, ignores all known closures. This option cannot be set if `location.search_filter.exclude_closures` is also specified.
-    #[serde(
-        rename = "ignore_closures",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub ignore_closures: Option<bool>,
     /// If true, indicates the desire to include HOV roads with a 2-occupant requirement in the route when advantageous.
     #[serde(
         rename = "include_hov2",
@@ -215,20 +253,6 @@ pub struct AutoCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub alley_factor: Option<f64>,
-    /// A measure of preference for time vs. distance. Values near 0 (default) optimize for time, while values near 1 optimize for shortest distance.
-    #[serde(
-        rename = "use_distance",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub use_distance: Option<f64>,
-    /// A factor that penalizes the cost of traversing closed edges. The value is a multiplier on the cost of a closed edge; higher values make closed edges less likely to be used.
-    #[serde(
-        rename = "closure_factor",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub closure_factor: Option<f64>,
 }
 
 impl AutoCostingOptions {
@@ -242,35 +266,40 @@ impl AutoCostingOptions {
             country_crossing_penalty: None,
             service_penalty: None,
             service_factor: None,
+            destination_only_penalty: None,
             use_living_streets: None,
             use_ferry: None,
             ignore_restrictions: None,
             ignore_non_vehicular_restrictions: None,
             ignore_oneways: None,
+            ignore_construction: None,
             private_access_penalty: None,
             alley_penalty: None,
             rail_ferry_cost: None,
             use_rail_ferry: None,
             ignore_access: None,
             ferry_cost: None,
-            height: None,
-            width: None,
-            toll_booth_cost: None,
-            toll_booth_penalty: None,
             exclude_cash_only_tolls: None,
-            exclude_unpaved: None,
-            use_highways: None,
-            use_tolls: None,
             use_tracks: None,
-            top_speed: None,
+            speed_penalty_factor: None,
             shortest: None,
             ignore_closures: None,
+            use_distance: None,
+            closure_factor: None,
+            height: None,
+            width: None,
+            length: None,
+            weight: None,
+            toll_booth_cost: None,
+            toll_booth_penalty: None,
+            use_highways: None,
+            use_tolls: None,
+            exclude_unpaved: None,
+            top_speed: None,
             include_hov2: None,
             include_hov3: None,
             include_hot: None,
             alley_factor: None,
-            use_distance: None,
-            closure_factor: None,
         }
     }
 }

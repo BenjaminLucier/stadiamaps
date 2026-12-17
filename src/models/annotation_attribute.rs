@@ -8,6 +8,5 @@ crate::string_enum::string_enum! {
         ShapeAttributesLength = "shape_attributes.length",
         ShapeAttributesCongestion = "shape_attributes.congestion",
         ShapeAttributesClosure = "shape_attributes.closure",
-        Incidents = "incidents",
     }
 }

@@ -42,6 +42,13 @@ pub struct MatrixRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub matrix_locations: Option<i64>,
+    /// Adjusts the cost of traversing roads matched to each input line. Factors above 1 discourage traversal. Factors below 1 favor traversal where the backend permits them. An omitted factor defaults to 1. Current road closures can affect how Valhalla matches line endpoints, regardless of the request's traffic profile.
+    #[serde(
+        rename = "linear_cost_factors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub linear_cost_factors: Option<Vec<models::LinearCostFactor>>,
 }
 
 impl MatrixRequest {
@@ -62,6 +69,7 @@ impl MatrixRequest {
             costing_options: None,
             date_time: None,
             matrix_locations: None,
+            linear_cost_factors: None,
         }
     }
 }

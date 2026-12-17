@@ -37,7 +37,7 @@ pub struct TraceAttributesRequest {
     /// If present, provides either a whitelist or a blacklist of keys to include/exclude in the response. This key is optional, and if omitted from the request, all available info will be returned.
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<models::TraceAttributeFilterOptions>,
-    /// If greater than zero, attempts to include elevation along the route at regular intervals. The "native" internal resolution is 30m, so we recommend you use this when possible. This number is interpreted as either meters or feet depending on the unit parameter. Elevation for route sections containing a bridge or tunnel is interpolated linearly. This doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp artifacts from the surrounding terrain. This functionality is unique to the routing endpoints and is not available via the elevation API. NOTE: This has no effect on the OSRM response format.
+    /// If greater than zero, attempts to include elevation along the route at regular intervals. The "native" internal resolution is 30m, so we recommend you use this when possible. This number is interpreted as either meters or feet depending on the unit parameter.  Elevation for route sections containing a bridge or tunnel is interpolated linearly. This doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp artifacts from the surrounding terrain. This functionality is unique to the routing endpoints and is not available via the elevation API.  NOTE: This has no effect on the OSRM response format.
     #[serde(
         rename = "elevation_interval",
         default,
@@ -46,6 +46,36 @@ pub struct TraceAttributesRequest {
     pub elevation_interval: Option<f64>,
     #[serde(rename = "units", default, skip_serializing_if = "Option::is_none")]
     pub units: Option<models::DistanceUnit>,
+    /// The number of alternate matches to request in addition to the best match.
+    #[serde(
+        rename = "alternates",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub alternates: Option<i64>,
+    /// The starting Unix timestamp in seconds, used with `durations`.
+    #[serde(
+        rename = "begin_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub begin_time: Option<i64>,
+    /// Elapsed seconds between successive trace points. Provide one duration per pair of points.
+    #[serde(rename = "durations", default, skip_serializing_if = "Option::is_none")]
+    pub durations: Option<Vec<f64>>,
+    /// Use input timestamps or durations to compute elapsed times instead of routing estimates.
+    #[serde(
+        rename = "use_timestamps",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_timestamps: Option<bool>,
+    #[serde(
+        rename = "trace_options",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trace_options: Option<models::MapMatchTraceOptions>,
 }
 
 impl TraceAttributesRequest {
@@ -62,6 +92,11 @@ impl TraceAttributesRequest {
             filters: None,
             elevation_interval: None,
             units: None,
+            alternates: None,
+            begin_time: None,
+            durations: None,
+            use_timestamps: None,
+            trace_options: None,
         }
     }
 }

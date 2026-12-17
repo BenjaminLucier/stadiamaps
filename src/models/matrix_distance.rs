@@ -5,18 +5,38 @@ use crate::models;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct MatrixDistance {
-    /// The distance (in `units`) between the location in `sources` at `from_index` and the location in `targets` at `to_index`. This value may be 0 in the case that the source and destination are the same, and `null` if no route was found between the locations.
+    /// The distance (in `units`) between the location in `sources` at `from_index` and the location in `targets` at `to_index`.  This value may be 0 in the case that the source and destination are the same, and `null` if no route was found between the locations.
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<f64>,
-    /// The travel time (in seconds) between the location in `sources` at `from_index` and the location in `targets` at `to_index`. This value may be 0 in the case that the source and destination are the same, and `null` if no route was found between the locations.
+    /// The travel time (in seconds) between the location in `sources` at `from_index` and the location in `targets` at `to_index`.  This value may be 0 in the case that the source and destination are the same, and `null` if no route was found between the locations.
     #[serde(rename = "time", default, skip_serializing_if = "Option::is_none")]
     pub time: Option<i64>,
+    /// The routing cost for this connection, or `null` if no route was found.
+    #[serde(rename = "cost", default, skip_serializing_if = "Option::is_none")]
+    pub cost: Option<f64>,
     /// The index of the start location in the `sources` array.
     #[serde(rename = "from_index")]
     pub from_index: i64,
     /// The index of the end location in the `targets` array.
     #[serde(rename = "to_index")]
     pub to_index: i64,
+    /// When a user will arrive at/depart from this location (when time-dependent routing is enabled).
+    #[serde(rename = "date_time", default, skip_serializing_if = "Option::is_none")]
+    pub date_time: Option<String>,
+    /// The UTC offset associated with `date_time`.
+    #[serde(
+        rename = "time_zone_offset",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_zone_offset: Option<String>,
+    /// The IANA time zone name associated with `date_time`.
+    #[serde(
+        rename = "time_zone_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_zone_name: Option<String>,
 }
 
 impl MatrixDistance {
@@ -25,8 +45,12 @@ impl MatrixDistance {
         Self {
             distance: None,
             time: None,
+            cost: None,
             from_index,
             to_index,
+            date_time: None,
+            time_zone_offset: None,
+            time_zone_name: None,
         }
     }
 }

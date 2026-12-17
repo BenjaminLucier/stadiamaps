@@ -11,6 +11,9 @@ pub struct LocateNode {
     /// The longitude of a point in the shape.
     #[serde(rename = "lon")]
     pub lon: f64,
+    /// Node elevation in meters.
+    #[serde(rename = "elevation", default, skip_serializing_if = "Option::is_none")]
+    pub elevation: Option<f64>,
     #[serde(
         rename = "traffic_signal",
         default,
@@ -29,6 +32,13 @@ pub struct LocateNode {
         skip_serializing_if = "Option::is_none"
     )]
     pub edge_count: Option<i64>,
+    /// Whether access is directly tagged, rather than inferred by defaults.
+    #[serde(
+        rename = "tagged_access",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tagged_access: Option<bool>,
     #[serde(
         rename = "administrative",
         default,
@@ -55,6 +65,26 @@ pub struct LocateNode {
         skip_serializing_if = "Option::is_none"
     )]
     pub mode_change: Option<bool>,
+    #[serde(
+        rename = "drive_on_right",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub drive_on_right: Option<bool>,
+    /// Whether the node is tagged as private.
+    #[serde(
+        rename = "private_access",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_access: Option<bool>,
+    /// Whether the intersection at this node is named.
+    #[serde(
+        rename = "named_intersection",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub named_intersection: Option<bool>,
 }
 
 impl LocateNode {
@@ -63,16 +93,21 @@ impl LocateNode {
         Self {
             lat,
             lon,
+            elevation: None,
             traffic_signal: None,
             r#type: None,
             node_id: None,
             access: None,
             edge_count: None,
+            tagged_access: None,
             administrative: None,
             intersection_type: None,
             density: None,
             local_edge_count: None,
             mode_change: None,
+            drive_on_right: None,
+            private_access: None,
+            named_intersection: None,
         }
     }
 }

@@ -2,9 +2,24 @@
 
 use crate::models;
 
+/// Costing options for pedestrian routing.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct PedestrianCostingOptions {
+    /// A penalty in seconds for entering a road marked for destination access only.
+    #[serde(
+        rename = "destination_only_penalty",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_only_penalty: Option<f64>,
+    /// Allows routing across roads that are marked as under construction.
+    #[serde(
+        rename = "ignore_construction",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ignore_construction: Option<bool>,
     /// Walking speed in kph.
     #[serde(
         rename = "walking_speed",
@@ -117,7 +132,7 @@ pub struct PedestrianCostingOptions {
     /// Maximum grade (steepness) as a percentage. Defaults to 90 for foot, 12 for wheelchair.
     #[serde(rename = "max_grade", default, skip_serializing_if = "Option::is_none")]
     pub max_grade: Option<i64>,
-    /// A factor that modifies the cost when transitioning between travel modes. Setting this value higher than 1 will avoid walking, while setting it lower than 1 will prefer walking.
+    /// A factor that modifies the cost when transitioning between travel modes.  Setting this value higher than 1 will avoid walking, while setting it lower than 1 will prefer walking.
     #[serde(
         rename = "mode_factor",
         default,
@@ -137,6 +152,8 @@ impl PedestrianCostingOptions {
     /// Creates a value from its required fields; every optional field is `None`.
     pub fn new() -> Self {
         Self {
+            destination_only_penalty: None,
+            ignore_construction: None,
             walking_speed: None,
             walkway_factor: None,
             sidewalk_factor: None,

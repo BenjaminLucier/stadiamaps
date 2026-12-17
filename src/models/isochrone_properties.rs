@@ -5,6 +5,15 @@ use crate::models;
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct IsochroneProperties {
+    /// Index of the input location for a location feature.
+    #[serde(
+        rename = "location_index",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub location_index: Option<i64>,
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<models::IsochronePropertiesType>,
     #[serde(rename = "fillColor", default, skip_serializing_if = "Option::is_none")]
     pub fill_color: Option<String>,
     #[serde(rename = "opacity", default, skip_serializing_if = "Option::is_none")]
@@ -29,6 +38,8 @@ impl IsochroneProperties {
     /// Creates a value from its required fields; every optional field is `None`.
     pub fn new() -> Self {
         Self {
+            location_index: None,
+            r#type: None,
             fill_color: None,
             opacity: None,
             fill: None,

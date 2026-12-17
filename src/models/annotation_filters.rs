@@ -7,7 +7,7 @@ use crate::models;
 pub struct AnnotationFilters {
     #[serde(rename = "action", default, skip_serializing_if = "Option::is_none")]
     pub action: Option<models::AnnotationFilterAction>,
-    /// A set of granular attributes to include between every pair of coordinates along the route. This can significantly increase the response size. Congestion, closures, and incidents require a routing request that uses live traffic.
+    /// A set of granular attributes to include between every pair of coordinates along the route. This can significantly increase the response size. Congestion and closures require a routing request that uses live traffic.
     #[serde(
         rename = "attributes",
         default,

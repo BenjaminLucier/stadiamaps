@@ -29,6 +29,8 @@ pub struct HeightResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub range_height: Option<Vec<(f64, Option<f64>)>>,
+    #[serde(rename = "warnings", default, skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::Warning>>,
 }
 
 impl HeightResponse {
@@ -40,6 +42,7 @@ impl HeightResponse {
             encoded_polyline: None,
             height: None,
             range_height: None,
+            warnings: None,
         }
     }
 }

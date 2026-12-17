@@ -34,6 +34,9 @@ pub struct OsrmRouteLeg {
     /// Administrative regions visited along the leg.
     #[serde(rename = "admins", default, skip_serializing_if = "Option::is_none")]
     pub admins: Option<Vec<models::OsrmAdmin>>,
+    /// Closures along the leg (requires a traffic-influenced routing profile).
+    #[serde(rename = "closures", default, skip_serializing_if = "Option::is_none")]
+    pub closures: Option<Vec<models::OsrmRouteLegClosuresInner>>,
 }
 
 impl OsrmRouteLeg {
@@ -48,6 +51,7 @@ impl OsrmRouteLeg {
             annotation: None,
             via_waypoints: None,
             admins: None,
+            closures: None,
         }
     }
 }

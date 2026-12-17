@@ -49,8 +49,10 @@ async fn a_route_request_sends_typed_valhalla_options() {
 #[tokio::test]
 async fn a_route_leg_decodes_its_shape_at_six_digits() {
     let summary = json!({
-        "time": 11.4, "length": 0.1,
-        "min_lat": 60.5, "min_lon": -149.6, "max_lat": 60.6, "max_lon": -149.5,
+        "time": 11.487, "length": 0.176, "cost": 15.508,
+        "min_lat": 60.534_715, "min_lon": -149.54858, "max_lat": 60.535_008, "max_lon": -149.543_469,
+        "has_time_restrictions": false, "has_toll": false, "has_highway": false,
+        "has_ferry": false,
     });
     let shape = "_p~iF~ps|U_ulLnnqC";
     let (_server, client) = answering(

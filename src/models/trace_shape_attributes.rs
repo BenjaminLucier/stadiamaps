@@ -2,10 +2,26 @@
 
 use crate::models;
 
-/// Attributes for individual segments or ranges of the matched shape.
+/// Attributes for individual segments or ranges of the matched shape. The segments are consecutive coordinate pairs in the decoded shape array. The first entry represents shape[0] to shape[1], the second entry represents shape[1] to shape[2] and so on.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct TraceShapeAttributes {
+    /// Segment travel times in seconds.
+    #[serde(rename = "time", default, skip_serializing_if = "Option::is_none")]
+    pub time: Option<Vec<f64>>,
+    /// Segment lengths in kilometers.
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
+    pub length: Option<Vec<f64>>,
+    /// Segment speeds in kilometers per hour.
+    #[serde(rename = "speed", default, skip_serializing_if = "Option::is_none")]
+    pub speed: Option<Vec<f64>>,
+    /// Segment speed limits in kilometers per hour.
+    #[serde(
+        rename = "speed_limit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub speed_limit: Option<Vec<i64>>,
     /// Segment congestion levels, available for requests using live traffic.
     #[serde(
         rename = "congestion",
@@ -22,6 +38,10 @@ impl TraceShapeAttributes {
     /// Creates a value from its required fields; every optional field is `None`.
     pub fn new() -> Self {
         Self {
+            time: None,
+            length: None,
+            speed: None,
+            speed_limit: None,
             congestion: None,
             closure: None,
         }

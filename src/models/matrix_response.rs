@@ -10,11 +10,11 @@ pub struct MatrixResponse {
     pub id: Option<String>,
     /// The list of starting locations determined by snapping to the nearest appropriate point on the road network for the routing profile. All locations appear in the same order as the input.
     #[serde(rename = "sources")]
-    pub sources: Vec<models::Coordinate>,
+    pub sources: Vec<models::MatrixResponseWaypoint>,
     /// The list of ending locations determined by snapping to the nearest appropriate point on the road network for the routing profile. All locations appear in the same order as the input.
     #[serde(rename = "targets")]
-    pub targets: Vec<models::Coordinate>,
-    /// The matrix of starting and ending locations, along with the computed distance and travel time. The array is row-ordered. This means that the time and distance from the first location to all others forms the first row of the array, followed by the time and distance from the second source location to all target locations, etc.
+    pub targets: Vec<models::MatrixResponseWaypoint>,
+    /// The matrix of connections. Each row represents one source, with columns in target order.
     #[serde(rename = "sources_to_targets")]
     pub sources_to_targets: Vec<Vec<models::MatrixDistance>>,
     #[serde(rename = "warnings", default, skip_serializing_if = "Option::is_none")]
@@ -26,8 +26,8 @@ pub struct MatrixResponse {
 impl MatrixResponse {
     /// Creates a value from its required fields; every optional field is `None`.
     pub fn new(
-        sources: Vec<models::Coordinate>,
-        targets: Vec<models::Coordinate>,
+        sources: Vec<models::MatrixResponseWaypoint>,
+        targets: Vec<models::MatrixResponseWaypoint>,
         sources_to_targets: Vec<Vec<models::MatrixDistance>>,
         units: models::RoutingLongUnits,
     ) -> Self {

@@ -5,17 +5,32 @@ use crate::models;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct OsrmLane {
-    /// A list of indication (e.g. marking on the road) specifying the turn lane. A road can have multiple indications (e.g. an arrow pointing straight and left).
+    /// Directions indicated for this lane, as strings. A single lane can have multiple indications, such as `["straight", "left"]`.
     #[serde(rename = "indications")]
     pub indications: Vec<models::OsrmLaneIndication>,
-    /// True if the lane is a valid choice for the current maneuver.
+    /// True if this lane is recommended for the current maneuver.
+    #[serde(rename = "active")]
+    pub active: bool,
+    /// True if this lane can be used for the current maneuver. Every active lane is valid, and other valid lanes are usable alternatives.
     #[serde(rename = "valid")]
     pub valid: bool,
+    /// The single direction to follow from this lane for the current maneuver, such as `left`. Present for valid lanes, including active ones.
+    #[serde(
+        rename = "valid_indication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub valid_indication: Option<String>,
 }
 
 impl OsrmLane {
     /// Creates a value from its required fields; every optional field is `None`.
-    pub fn new(indications: Vec<models::OsrmLaneIndication>, valid: bool) -> Self {
-        Self { indications, valid }
+    pub fn new(indications: Vec<models::OsrmLaneIndication>, active: bool, valid: bool) -> Self {
+        Self {
+            indications,
+            active,
+            valid,
+            valid_indication: None,
+        }
     }
 }

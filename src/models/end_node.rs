@@ -20,6 +20,16 @@ pub struct EndNode {
         skip_serializing_if = "Option::is_none"
     )]
     pub elapsed_time: Option<f64>,
+    /// The accumulated routing cost upon arriving at this node.
+    #[serde(
+        rename = "elapsed_cost",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elapsed_cost: Option<f64>,
+    /// OSM node identifier at the end of the edge, when available.
+    #[serde(rename = "node_id", default, skip_serializing_if = "Option::is_none")]
+    pub node_id: Option<i64>,
     /// The index into the `admins` list in which this node lies.
     #[serde(
         rename = "admin_index",
@@ -29,12 +39,33 @@ pub struct EndNode {
     pub admin_index: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::NodeType>,
+    /// Whether the node has a traffic signal.
+    #[serde(
+        rename = "traffic_signal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub traffic_signal: Option<bool>,
     /// True if this node is a fork.
     #[serde(rename = "fork", default, skip_serializing_if = "Option::is_none")]
     pub fork: Option<bool>,
     /// The canonical TZDB identifier for the node's time zone.
     #[serde(rename = "time_zone", default, skip_serializing_if = "Option::is_none")]
     pub time_zone: Option<String>,
+    /// Time in seconds associated with the transition at this node.
+    #[serde(
+        rename = "transition_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub transition_time: Option<f64>,
+    /// The intersection's relative impact on the transition to the next edge. Absent on the final edge.
+    #[serde(
+        rename = "stop_impact",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stop_impact: Option<i64>,
 }
 
 impl EndNode {
@@ -43,10 +74,15 @@ impl EndNode {
         Self {
             intersecting_edges: None,
             elapsed_time: None,
+            elapsed_cost: None,
+            node_id: None,
             admin_index: None,
             r#type: None,
+            traffic_signal: None,
             fork: None,
             time_zone: None,
+            transition_time: None,
+            stop_impact: None,
         }
     }
 }

@@ -16,12 +16,6 @@ pub struct MapMatchRouteResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub alternates: Option<Vec<models::RouteAlternate>>,
-    #[serde(
-        rename = "linear_references",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub linear_references: Option<Vec<String>>,
 }
 
 impl MapMatchRouteResponse {
@@ -31,7 +25,6 @@ impl MapMatchRouteResponse {
             id: None,
             trip,
             alternates: None,
-            linear_references: None,
         }
     }
 }
