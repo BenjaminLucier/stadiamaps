@@ -352,3 +352,6 @@ mod wof_context;
 pub use self::wof_context::WofContext;
 mod wof_context_component;
 pub use self::wof_context_component::WofContextComponent;
+
+/// The version of the Stadia Maps OpenAPI spec these models were generated from.
+pub const SPEC_VERSION: &str = "11.1.0";

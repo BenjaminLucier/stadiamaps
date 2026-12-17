@@ -62,3 +62,10 @@ fn an_unknown_enum_value_survives_a_round_trip() {
     assert_eq!(serde_json::to_string(&layer).unwrap(), r#""metro""#);
     assert_eq!(Layer::from("poi"), Layer::Poi);
 }
+
+#[test]
+fn spec_version_is_the_vendored_specs() {
+    let spec: serde_json::Value =
+        serde_saphyr::from_str(include_str!("../spec/openapi.yaml")).unwrap();
+    assert_eq!(spec["info"]["version"], stadiamaps::SPEC_VERSION);
+}
