@@ -1,5 +1,8 @@
 [workspace]
 changelog_update = true
+# Publish only when a release PR merges, so a version bumped by hand (a breaking change in a 0.x
+# crate) waits for the release PR and its changelog instead of publishing on merge.
+release_always = false
 semver_check = true
 # Only feat/fix/perf commits (including `feat!:`) trigger a release PR.
 release_commits = "^(feat|fix|perf)[(!:]"
