@@ -20,6 +20,38 @@ pub struct RoutingResponseWaypoint {
         skip_serializing_if = "Option::is_none"
     )]
     pub original_index: Option<i64>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "street", default, skip_serializing_if = "Option::is_none")]
+    pub street: Option<String>,
+    #[serde(rename = "heading", default, skip_serializing_if = "Option::is_none")]
+    pub heading: Option<i64>,
+    /// Local time at the waypoint in YYYY-MM-DDTHH:MM format.
+    #[serde(rename = "date_time", default, skip_serializing_if = "Option::is_none")]
+    pub date_time: Option<String>,
+    /// UTC offset at the waypoint.
+    #[serde(
+        rename = "time_zone_offset",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_zone_offset: Option<String>,
+    /// IANA time zone at the waypoint.
+    #[serde(
+        rename = "time_zone_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_zone_name: Option<String>,
+    /// Waiting time at the waypoint in seconds.
+    #[serde(rename = "waiting", default, skip_serializing_if = "Option::is_none")]
+    pub waiting: Option<i64>,
+    #[serde(
+        rename = "side_of_street",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub side_of_street: Option<models::RoutingResponseWaypointAllOfSideOfStreet>,
 }
 
 impl RoutingResponseWaypoint {
@@ -30,6 +62,14 @@ impl RoutingResponseWaypoint {
             lon,
             r#type: None,
             original_index: None,
+            name: None,
+            street: None,
+            heading: None,
+            date_time: None,
+            time_zone_offset: None,
+            time_zone_name: None,
+            waiting: None,
+            side_of_street: None,
         }
     }
 }

@@ -19,6 +19,26 @@ pub struct ExtendedDirectionsOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_instructions: Option<bool>,
+    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The OSRM format always includes lane data.
+    #[serde(
+        rename = "turn_lanes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub turn_lanes: Option<bool>,
+    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON format. The OSRM format always includes an `admins` array on each leg and includes `admin_index` on intersections by default. It omits the `admin_crossings` array.
+    #[serde(
+        rename = "admin_crossings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub admin_crossings: Option<bool>,
+    #[serde(
+        rename = "shape_format",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shape_format: Option<models::ExtendedDirectionsOptionsShapeFormat>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<models::AnnotationFilters>,
 }
@@ -29,6 +49,9 @@ impl ExtendedDirectionsOptions {
         Self {
             banner_instructions: None,
             voice_instructions: None,
+            turn_lanes: None,
+            admin_crossings: None,
+            shape_format: None,
             filters: None,
         }
     }

@@ -21,6 +21,15 @@ pub struct RouteTrip {
     pub legs: Vec<models::RouteLeg>,
     #[serde(rename = "summary")]
     pub summary: models::RouteSummary,
+    /// Base64-encoded OpenLR references for matched graph edges, when requested.
+    #[serde(
+        rename = "linear_references",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub linear_references: Option<Vec<String>>,
+    #[serde(rename = "warnings", default, skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::Warning>>,
 }
 
 impl RouteTrip {
@@ -42,6 +51,8 @@ impl RouteTrip {
             locations,
             legs,
             summary,
+            linear_references: None,
+            warnings: None,
         }
     }
 }

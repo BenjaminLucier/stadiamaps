@@ -8,13 +8,33 @@ pub struct TraceEdge {
     /// The name(s) of the road at this edge, if any.
     #[serde(rename = "names", default, skip_serializing_if = "Option::is_none")]
     pub names: Option<Vec<String>>,
-    /// The length of this edge in `units`.
+    /// The length of the matched portion of this edge in `units`.
     #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
     pub length: Option<f64>,
-    /// The speed of this edge in `units`/hr, in terms of average/free-flow speed for routing purposes. This is affected by any number of factors such as the road service, vehicle type, etc. and not just the posted speed limits.
+    /// Fraction along the edge where a partial match begins.
+    #[serde(
+        rename = "source_percent_along",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_percent_along: Option<f64>,
+    /// Fraction along the edge where a partial match ends.
+    #[serde(
+        rename = "target_percent_along",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_percent_along: Option<f64>,
+    /// The speed for traversing this edge in the requested distance units per hour. It is calculated using the routing profile, costing options, and traffic sources enabled for the request.
     #[serde(rename = "speed", default, skip_serializing_if = "Option::is_none")]
     pub speed: Option<i64>,
-    /// Flow speeds blended with current conditions. Available only for requests using live traffic and a current departure time. The fields present depend on the traffic sources available to the request.
+    #[serde(
+        rename = "speed_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub speed_type: Option<models::TraceEdgeSpeedType>,
+    /// Flow speeds blended with current conditions. Available only for requests using live traffic.
     #[serde(
         rename = "speeds_faded",
         default,
@@ -142,6 +162,12 @@ pub struct TraceEdge {
     /// The way identifier of the edge in OSM.
     #[serde(rename = "way_id", default, skip_serializing_if = "Option::is_none")]
     pub way_id: Option<i64>,
+    /// OSM node identifier at the beginning of the edge.
+    #[serde(rename = "node_id", default, skip_serializing_if = "Option::is_none")]
+    pub node_id: Option<i64>,
+    /// The edge's curvature factor.
+    #[serde(rename = "curvature", default, skip_serializing_if = "Option::is_none")]
+    pub curvature: Option<i64>,
     /// The weighted grade factor. The weighted grade is derived from elevation data. It is a measure used for hill avoidance in routing - sort of a relative energy use along an edge. But since an edge can possibly go up and down over several hills, it might not equate to what you would normally think of as grade.
     #[serde(
         rename = "weighted_grade",
@@ -183,27 +209,29 @@ pub struct TraceEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub cycle_lane: Option<models::TraceEdgeCycleLane>,
-    /// The type of bicycle network, if any. This is an integer comprised of constants bitwise or'd together. For example, a route that's part of both a local and mountain network would have a value of 12. 1 - National 2 - Regional 4 - Local 8 - Mountain
+    /// The type of bicycle network, if any. This is an integer comprised of constants bitwise or'd together. For example, a route that's part of both a local and mountain network would have a value of 12.  * 1 - National * 2 - Regional * 4 - Local * 8 - Mountain
     #[serde(
         rename = "bicycle_network",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub bicycle_network: Option<i64>,
-    /// The difficulty of the hiking trail according to the SAC scale. 0 - No Sac Scale 1 - Hiking 2 - Mountain hiking 3 - Demanding mountain hiking 4 - Alpine hiking 5 - Demanding alpine hiking 6 - Difficult alpine hiking
+    /// The difficulty of the hiking trail according to the SAC scale.  * 0 - No Sac Scale * 1 - Hiking * 2 - Mountain hiking * 3 - Demanding mountain hiking * 4 - Alpine hiking * 5 - Demanding alpine hiking * 6 - Difficult alpine hiking
     #[serde(rename = "sac_scale", default, skip_serializing_if = "Option::is_none")]
     pub sac_scale: Option<i64>,
     #[serde(rename = "sidewalk", default, skip_serializing_if = "Option::is_none")]
     pub sidewalk: Option<models::TraceEdgeSidewalk>,
+    /// Whether the edge has a shoulder.
+    #[serde(rename = "shoulder", default, skip_serializing_if = "Option::is_none")]
+    pub shoulder: Option<bool>,
     #[serde(rename = "density", default, skip_serializing_if = "Option::is_none")]
     pub density: Option<i64>,
-    /// The speed limit along the edge measured in `units`/hr. This may be either an integer or the string "unlimited" if speed limit data is available. If absent, there is no speed limit data available.
     #[serde(
         rename = "speed_limit",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub speed_limit: Option<i64>,
+    pub speed_limit: Option<models::SpeedLimit>,
     /// The truck speed of this edge in `units`/hr, in terms of average/free-flow speed for routing purposes. This is affected by any number of factors such as the road service, vehicle type, etc. and not just the posted speed limits.
     #[serde(
         rename = "truck_speed",
@@ -218,6 +246,28 @@ pub struct TraceEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub truck_route: Option<bool>,
+    /// Whether the edge crosses a country boundary.
+    #[serde(
+        rename = "country_crossing",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub country_crossing: Option<bool>,
+    /// Whether the edge is traversed in the direction of its source geometry.
+    #[serde(rename = "forward", default, skip_serializing_if = "Option::is_none")]
+    pub forward: Option<bool>,
+    /// Whether the edge has a traffic signal in its direction of travel.
+    #[serde(
+        rename = "traffic_signal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub traffic_signal: Option<bool>,
+    #[serde(rename = "hov_type", default, skip_serializing_if = "Option::is_none")]
+    pub hov_type: Option<models::TraceEdgeHovType>,
+    /// Inclusive ranges of floor levels associated with the edge.
+    #[serde(rename = "levels", default, skip_serializing_if = "Option::is_none")]
+    pub levels: Option<Vec<Vec<f64>>>,
     #[serde(rename = "end_node", default, skip_serializing_if = "Option::is_none")]
     pub end_node: Option<models::EndNode>,
 }
@@ -228,7 +278,10 @@ impl TraceEdge {
         Self {
             names: None,
             length: None,
+            source_percent_along: None,
+            target_percent_along: None,
             speed: None,
+            speed_type: None,
             speeds_faded: None,
             speeds_non_faded: None,
             road_class: None,
@@ -254,6 +307,8 @@ impl TraceEdge {
             transit_type: None,
             id: None,
             way_id: None,
+            node_id: None,
+            curvature: None,
             weighted_grade: None,
             max_upward_grade: None,
             max_downward_grade: None,
@@ -263,10 +318,16 @@ impl TraceEdge {
             bicycle_network: None,
             sac_scale: None,
             sidewalk: None,
+            shoulder: None,
             density: None,
             speed_limit: None,
             truck_speed: None,
             truck_route: None,
+            country_crossing: None,
+            forward: None,
+            traffic_signal: None,
+            hov_type: None,
+            levels: None,
             end_node: None,
         }
     }

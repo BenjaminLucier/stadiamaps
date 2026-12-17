@@ -46,6 +46,7 @@ pub mod geospatial;
     missing_docs,
     unused_imports,
     rustdoc::bare_urls,
+    rustdoc::broken_intra_doc_links,
     clippy::pedantic,
     clippy::new_without_default,
     clippy::too_many_arguments,
@@ -56,6 +57,7 @@ pub mod polyline;
 mod query;
 pub mod routing;
 mod string_enum;
+mod unions;
 
 pub use client::{Client, ClientBuilder, DEFAULT_BASE_URL, EU_BASE_URL};
 pub use error::{Error, Result};

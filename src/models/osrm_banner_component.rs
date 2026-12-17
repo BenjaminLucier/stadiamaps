@@ -9,6 +9,23 @@ pub struct OsrmBannerComponent {
     pub text: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::OsrmBannerComponentType>,
+    /// For a `lane` component, the directions indicated for the lane, such as `["straight", "left"]`.
+    #[serde(
+        rename = "directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub directions: Option<Vec<String>>,
+    /// For a `lane` component, true if this lane is recommended for the upcoming maneuver.
+    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
+    pub active: Option<bool>,
+    /// For a `lane` component, the single direction to follow from this lane for the upcoming maneuver. Present for recommended lanes and usable alternatives.
+    #[serde(
+        rename = "active_direction",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_direction: Option<String>,
 }
 
 impl OsrmBannerComponent {
@@ -17,6 +34,9 @@ impl OsrmBannerComponent {
         Self {
             text: None,
             r#type: None,
+            directions: None,
+            active: None,
+            active_direction: None,
         }
     }
 }

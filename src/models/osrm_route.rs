@@ -24,6 +24,19 @@ pub struct OsrmRoute {
         skip_serializing_if = "Option::is_none"
     )]
     pub weight_name: Option<String>,
+    #[serde(
+        rename = "voiceLocale",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub voice_locale: Option<models::RoutingLanguages>,
+    /// Base64-encoded OpenLR location references, one per graph edge in traversal order. This is only included for requests with `linear_references` set to `true`.
+    #[serde(
+        rename = "linear_references",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub linear_references: Option<Vec<String>>,
     #[serde(rename = "legs")]
     pub legs: Vec<models::OsrmRouteLeg>,
 }
@@ -42,6 +55,8 @@ impl OsrmRoute {
             geometry,
             weight: None,
             weight_name: None,
+            voice_locale: None,
+            linear_references: None,
             legs,
         }
     }

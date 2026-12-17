@@ -2,12 +2,14 @@
 
 crate::string_enum::string_enum! {
     pub enum RoutingLanguages {
+        ArSa = "ar-SA",
         BgBg = "bg-BG",
         CaEs = "ca-ES",
         CsCz = "cs-CZ",
         DaDk = "da-DK",
         DeDe = "de-DE",
         ElGr = "el-GR",
+        EnAu = "en-AU",
         EnGb = "en-GB",
         EnUsXPirate = "en-US-x-pirate",
         EnUs = "en-US",
@@ -15,10 +17,13 @@ crate::string_enum::string_enum! {
         EtEe = "et-EE",
         FiFi = "fi-FI",
         FrFr = "fr-FR",
+        HeIl = "he-IL",
         HiIn = "hi-IN",
         HuHu = "hu-HU",
         ItIt = "it-IT",
         JaJp = "ja-JP",
+        KoKr = "ko-KR",
+        MnMn = "mn-MN",
         NbNo = "nb-NO",
         NlNl = "nl-NL",
         PlPl = "pl-PL",
@@ -31,5 +36,7 @@ crate::string_enum::string_enum! {
         SvSe = "sv-SE",
         TrTr = "tr-TR",
         UkUa = "uk-UA",
+        ViVn = "vi-VN",
+        ZhCn = "zh-CN",
     }
 }

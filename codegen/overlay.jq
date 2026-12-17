@@ -83,17 +83,30 @@ def has_nullable_items:
 # Query types: src/geocoding.rs writes these by hand, for GET and bulk requests alike.
 | .components.schemas |= with_entries(select(.key | test("^(search|reverse)[A-Z]|^bulkSearchRequest$") | not))
 
-# Described as a list of durations, but typed as one integer (spec 11.1.0; not verified live).
-| check(.components.schemas.mapMatchRequest.allOf[3].properties.durations.type == "integer";
-    "mapMatchRequest.durations changed; its fix may be obsolete")
-| .components.schemas.mapMatchRequest.allOf[3].properties.durations
-    |= (.type = "array" | .items = {type: "integer"})
+# `oneOf`s the generator turns into empty or flattened structs: src/unions.rs writes them by hand.
+| def hand_written($ref; $rust_type; $kind):
+    check(.components.schemas | has($ref); "\($ref) is gone")
+    | .components.schemas[$ref] as $schema
+    | del(.components.schemas[$ref])
+    | walk(if type == "object" and .["$ref"]? == prefix + $ref
+        then {type: $kind, "x-rust-type": $rust_type} + ($schema | {description}) else . end);
+  hand_written("speedLimit"; "models::SpeedLimit"; "object")
+| hand_written("linearCostFactors"; "Vec<models::LinearCostFactor>"; "array")
+| check(.components.schemas.locateAccessRestriction.allOf[1].properties.value | has("oneOf");
+    "locateAccessRestriction.value changed")
+| .components.schemas.locateAccessRestriction.allOf[1].properties.value
+    |= {type: "object", description, "x-rust-type": "models::RestrictionValue"}
+| check(.components.schemas.locateEdgeInfo.properties.levels.items | has("oneOf"); "levels changed")
+| .components.schemas.locateEdgeInfo.properties.levels
+    |= (."x-rust-type" = "Vec<models::LevelOrRange>" | .items = {type: "number"})
 
 # Shapes JSON Schema can express and the generator can't.
 | .components.schemas.HeightResponse.properties.height."x-rust-type" = "Vec<Option<f64>>"
 | .components.schemas.HeightResponse.properties.range_height."x-rust-type" = "Vec<(f64, Option<f64>)>"
 | .components.schemas.HeightResponse.properties.range_height.items = {type: "array", items: {type: "number"}}
 | .components.schemas.Point.properties.coordinates."x-rust-type" = "[f64; 2]"
+# Unmatched trace points are null, and a null inside an array needs x-rust-type.
+| .components.schemas.osrmMapMatchResponse.allOf[1].properties.tracepoints."x-rust-type" = "Vec<Option<models::OsrmTracepoint>>"
 | walk(if type == "object" and (.bbox? | type == "object") and .bbox.maxItems == 4
     then .bbox."x-rust-type" = "[f64; 4]" else . end)
 

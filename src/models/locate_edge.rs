@@ -31,6 +31,7 @@ pub struct LocateEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub outbound_reach: Option<i64>,
+    /// The edge heading in degrees clockwise from north at the correlated point.
     #[serde(rename = "heading", default, skip_serializing_if = "Option::is_none")]
     pub heading: Option<f64>,
     #[serde(
@@ -41,13 +42,22 @@ pub struct LocateEdge {
     pub inbound_reach: Option<i64>,
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<f64>,
-    /// Predicted speed information based on historical data. If available, this will include 2016 entries. Each entry represents 5 minutes, where the first entry represents midnight on Monday, the second entry represents 00:05 on Monday, etc.
+    /// Whether the edge has a shoulder.
+    #[serde(rename = "shoulder", default, skip_serializing_if = "Option::is_none")]
+    pub shoulder: Option<bool>,
     #[serde(
-        rename = "predicted_speeds",
+        rename = "bounding_circle",
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub predicted_speeds: Option<Vec<i64>>,
+    pub bounding_circle: Option<models::LocateEdgeBoundingCircle>,
+    /// Access restrictions that apply to this edge (verbose output only).
+    #[serde(
+        rename = "access_restrictions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub access_restrictions: Option<Vec<models::LocateAccessRestriction>>,
     #[serde(rename = "edge_info", default, skip_serializing_if = "Option::is_none")]
     pub edge_info: Option<models::LocateEdgeInfo>,
     #[serde(rename = "edge", default, skip_serializing_if = "Option::is_none")]
@@ -76,7 +86,9 @@ impl LocateEdge {
             heading: None,
             inbound_reach: None,
             distance: None,
-            predicted_speeds: None,
+            shoulder: None,
+            bounding_circle: None,
+            access_restrictions: None,
             edge_info: None,
             edge: None,
             warnings: None,

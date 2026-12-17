@@ -14,7 +14,7 @@ pub struct HighwayClassification {
     #[serde(rename = "surface", default, skip_serializing_if = "Option::is_none")]
     pub surface: Option<models::HighwayClassificationSurface>,
     #[serde(rename = "use", default, skip_serializing_if = "Option::is_none")]
-    pub r#use: Option<models::HighwayClassificationUse>,
+    pub r#use: Option<models::EdgeUse>,
     #[serde(
         rename = "classification",
         default,

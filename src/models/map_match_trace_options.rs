@@ -39,7 +39,7 @@ pub struct MapMatchTraceOptions {
         default,
         skip_serializing_if = "Option::is_none"
     )]
-    pub turn_penalty_factor: Option<i64>,
+    pub turn_penalty_factor: Option<f64>,
 }
 
 impl MapMatchTraceOptions {

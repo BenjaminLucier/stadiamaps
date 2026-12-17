@@ -15,6 +15,8 @@ pub struct OsrmBaseApiResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub data_version: Option<String>,
+    #[serde(rename = "warnings", default, skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::Warning>>,
 }
 
 impl OsrmBaseApiResponse {
@@ -24,6 +26,7 @@ impl OsrmBaseApiResponse {
             code,
             message: None,
             data_version: None,
+            warnings: None,
         }
     }
 }

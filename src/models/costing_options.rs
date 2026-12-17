@@ -2,6 +2,7 @@
 
 use crate::models;
 
+/// Costing options by vehicle type.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct CostingOptions {

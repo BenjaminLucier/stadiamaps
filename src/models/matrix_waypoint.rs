@@ -11,6 +11,9 @@ pub struct MatrixWaypoint {
     /// The longitude of a point in the shape.
     #[serde(rename = "lon")]
     pub lon: f64,
+    /// A label echoed for this location in verbose matrix responses.
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// The cutoff (in meters) at which we will assume the input is too far away from civilisation to be worth correlating to the nearest graph elements. The default is 35 km.
     #[serde(
         rename = "search_cutoff",
@@ -29,6 +32,7 @@ impl MatrixWaypoint {
         Self {
             lat,
             lon,
+            name: None,
             search_cutoff: None,
             date_time: None,
         }

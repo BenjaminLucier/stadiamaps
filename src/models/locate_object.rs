@@ -18,6 +18,16 @@ pub struct LocateObject {
     pub nodes: Option<Vec<models::LocateNode>>,
     #[serde(rename = "edges", default, skip_serializing_if = "Option::is_none")]
     pub edges: Option<Vec<models::LocateEdge>>,
+    /// Nearby edges are sometimes filtered out based on heading or `search_filter.level`. This array lists the rejects, if any.
+    #[serde(
+        rename = "filtered_edges",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub filtered_edges: Option<Vec<models::LocateEdge>>,
+    /// In verbose output, the reason no results could be returned for the input location.
+    #[serde(rename = "reason", default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
 }
 
 impl LocateObject {
@@ -29,6 +39,8 @@ impl LocateObject {
             input_lon: None,
             nodes: None,
             edges: None,
+            filtered_edges: None,
+            reason: None,
         }
     }
 }

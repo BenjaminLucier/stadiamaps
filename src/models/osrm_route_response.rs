@@ -15,6 +15,8 @@ pub struct OsrmRouteResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub data_version: Option<String>,
+    #[serde(rename = "warnings", default, skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::Warning>>,
     #[serde(rename = "waypoints", default, skip_serializing_if = "Option::is_none")]
     pub waypoints: Option<Vec<models::OsrmWaypoint>>,
     #[serde(rename = "routes", default, skip_serializing_if = "Option::is_none")]
@@ -28,6 +30,7 @@ impl OsrmRouteResponse {
             code,
             message: None,
             data_version: None,
+            warnings: None,
             waypoints: None,
             routes: None,
         }

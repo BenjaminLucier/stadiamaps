@@ -11,6 +11,8 @@ pub struct IsochroneResponse {
     pub features: Vec<models::IsochroneFeature>,
     #[serde(rename = "type")]
     pub r#type: models::IsochroneResponseType,
+    #[serde(rename = "warnings", default, skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::Warning>>,
 }
 
 impl IsochroneResponse {
@@ -23,6 +25,7 @@ impl IsochroneResponse {
             id: None,
             features,
             r#type,
+            warnings: None,
         }
     }
 }

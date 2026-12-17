@@ -27,6 +27,29 @@ pub struct LocateEdgeInfo {
     /// The OSM way ID associated with this edge.
     #[serde(rename = "way_id")]
     pub way_id: i64,
+    #[serde(
+        rename = "speed_limit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub speed_limit: Option<models::SpeedLimit>,
+    /// The OpenStreetMap node identifiers associated with the edge's geometry, when available.
+    #[serde(
+        rename = "osm_node_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub osm_node_ids: Option<Vec<i64>>,
+    /// Individual floor levels or inclusive ranges of levels associated with the edge.
+    #[serde(rename = "levels", default, skip_serializing_if = "Option::is_none")]
+    pub levels: Option<Vec<models::LevelOrRange>>,
+    /// Speed limits that apply during specific times. Each key is a schedule in the road's local time. A schedule can include a date range, days of the week, and a 24-hour time range. When no schedule matches, use the base `speed_limit`. This field is omitted when no conditional limits are available.  For example, `"Jun-Aug Su,Sa 08:00-20:00": 70` means 70 km/h on weekends from 08:00 to 20:00 during June through August. A time range such as `19:00-06:00` runs overnight.  These schedules come from OpenStreetMap's [`maxspeed:conditional` tag](https://wiki.openstreetmap.org/wiki/Key:maxspeed:conditional) and use a subset of the [`opening_hours` syntax](https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification).
+    #[serde(
+        rename = "conditional_speed_limits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub conditional_speed_limits: Option<std::collections::HashMap<String, i64>>,
 }
 
 impl LocateEdgeInfo {
@@ -38,6 +61,10 @@ impl LocateEdgeInfo {
             names: None,
             bike_network: None,
             way_id,
+            speed_limit: None,
+            osm_node_ids: None,
+            levels: None,
+            conditional_speed_limits: None,
         }
     }
 }

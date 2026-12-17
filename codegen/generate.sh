@@ -59,6 +59,12 @@ spec_version="$(yq '.info.version' spec/openapi.yaml)"
   echo
   echo "/// The version of the Stadia Maps OpenAPI spec these models were generated from."
   echo "pub const SPEC_VERSION: &str = \"$spec_version\";"
+  echo
+  echo "// The \`oneOf\` values the generator can't model; the overlay points fields at them."
+  echo "pub use crate::unions::{"
+  echo "    LevelOrRange, LinearCostFactor, LinearCostFeature, LinearCostLineString,"
+  echo "    LinearCostProperties, LinearCostShape, RestrictionValue, SpeedLimit, TimeDomain,"
+  echo "};"
 } >> src/models.rs
 rm "$work/out/src/models/mod.rs"
 for file in "$work"/out/src/models/*.rs; do

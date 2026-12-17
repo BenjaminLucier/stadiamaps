@@ -33,6 +33,16 @@ pub struct TraceAttributesBaseResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub confidence_score: Option<f64>,
+    /// Elevation along the matched path, in meters or feet depending on the requested units.
+    #[serde(rename = "elevation", default, skip_serializing_if = "Option::is_none")]
+    pub elevation: Option<Vec<f64>>,
+    /// Distance between elevation samples, in meters or feet depending on the requested units.
+    #[serde(
+        rename = "elevation_interval",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elevation_interval: Option<f64>,
     #[serde(
         rename = "shape_attributes",
         default,
@@ -51,6 +61,8 @@ impl TraceAttributesBaseResponse {
             osm_changeset: None,
             shape: None,
             confidence_score: None,
+            elevation: None,
+            elevation_interval: None,
             shape_attributes: None,
         }
     }

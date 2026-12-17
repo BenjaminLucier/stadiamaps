@@ -2,6 +2,7 @@
 
 use crate::models;
 
+/// Costing options for low-speed vehicle routing.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct LowSpeedVehicleCostingOptions {
@@ -50,6 +51,13 @@ pub struct LowSpeedVehicleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub service_factor: Option<f64>,
+    /// A penalty in seconds for entering a road marked for destination access only.
+    #[serde(
+        rename = "destination_only_penalty",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_only_penalty: Option<f64>,
     /// A measure of willingness to take living streets. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without living streets, 0 does not guarantee avoidance of them. The default value is 0 for trucks; 0.1 for other motor vehicles; 0.5 for bicycles; and 0.6 for pedestrians.
     #[serde(
         rename = "use_living_streets",
@@ -81,6 +89,13 @@ pub struct LowSpeedVehicleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_oneways: Option<bool>,
+    /// Allows routing across roads that are marked as under construction.
+    #[serde(
+        rename = "ignore_construction",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ignore_construction: Option<bool>,
     /// A penalty (in seconds) for accessing private roads.
     #[serde(
         rename = "private_access_penalty",
@@ -95,14 +110,14 @@ pub struct LowSpeedVehicleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub alley_penalty: Option<f64>,
-    /// The estimated cost (in seconds) when a rail ferry is encountered. Only applies to costing models that support rail ferries (auto, truck, motorcycle).
+    /// The estimated cost (in seconds) when a rail ferry is encountered. Applies to auto, bus, taxi, and truck costing.
     #[serde(
         rename = "rail_ferry_cost",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub rail_ferry_cost: Option<i64>,
-    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries, and values near 1 will favor them. Note that as some routes may be impossible without rail ferries, 0 does not guarantee avoidance of them. Only applies to auto, truck, and motorcycle costing.
+    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries, and values near 1 will favor them. Note that as some routes may be impossible without rail ferries, 0 does not guarantee avoidance of them. Applies to auto, bus, taxi, and truck costing.
     #[serde(
         rename = "use_rail_ferry",
         default,
@@ -129,7 +144,7 @@ pub struct LowSpeedVehicleCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub vehicle_type: Option<models::LowSpeedVehicleType>,
-    /// The top speed (in kph) that the vehicle is capable of travelling. This impacts travel time calculations as well as which roads are preferred. A very low speed vehicle will tend to prefer lower speed roads even in the presence of other legal routes.
+    /// The top speed (in kph) that the vehicle is capable of travelling.  This impacts travel time calculations as well as which roads are preferred. A very low speed vehicle will tend to prefer lower speed roads even in the presence of other legal routes.
     #[serde(rename = "top_speed", default, skip_serializing_if = "Option::is_none")]
     pub top_speed: Option<i64>,
     /// The maximum speed limit for highways on which it is legal for the vehicle to travel. Defaults to 57 (kph; around 35 mph). Acceptable values range from 20 to 80. Highways with *tagged* speed limits higher than this value will not be routed over (some caveats apply; this feature is still BETA).
@@ -152,11 +167,13 @@ impl LowSpeedVehicleCostingOptions {
             country_crossing_penalty: None,
             service_penalty: None,
             service_factor: None,
+            destination_only_penalty: None,
             use_living_streets: None,
             use_ferry: None,
             ignore_restrictions: None,
             ignore_non_vehicular_restrictions: None,
             ignore_oneways: None,
+            ignore_construction: None,
             private_access_penalty: None,
             alley_penalty: None,
             rail_ferry_cost: None,

@@ -28,7 +28,7 @@ pub struct IsochroneRequest {
     /// A value in the range [0, 1] which will be used to smooth out or remove smaller contours. A value of 1 will only return the largest contour for a given time value. A value of 0.5 drops any contours that are less than half the area of the largest contour in the set of contours for that same time value.
     #[serde(rename = "denoise", default, skip_serializing_if = "Option::is_none")]
     pub denoise: Option<f64>,
-    /// The value in meters to be used as a tolerance for Douglas-Peucker generalization.
+    /// The value in meters to be used as a tolerance for Douglas-Peucker generalization. When omitted, Valhalla chooses a tolerance based on the isochrone grid.
     #[serde(
         rename = "generalize",
         default,
@@ -42,6 +42,9 @@ pub struct IsochroneRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub show_locations: Option<bool>,
+    /// Expands toward the provided locations to show where a trip could start. An arrive-at time also selects reverse expansion.
+    #[serde(rename = "reverse", default, skip_serializing_if = "Option::is_none")]
+    pub reverse: Option<bool>,
 }
 
 impl IsochroneRequest {
@@ -62,6 +65,7 @@ impl IsochroneRequest {
             denoise: None,
             generalize: None,
             show_locations: None,
+            reverse: None,
         }
     }
 }

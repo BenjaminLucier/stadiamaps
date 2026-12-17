@@ -89,6 +89,16 @@ pub struct LocateDetailedEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub destination_only: Option<bool>,
+    /// Whether the edge is destination-only for heavy goods vehicles.
+    #[serde(
+        rename = "destination_only_hgv",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_only_hgv: Option<bool>,
+    /// Whether the edge leads to a dead end.
+    #[serde(rename = "deadend", default, skip_serializing_if = "Option::is_none")]
+    pub deadend: Option<bool>,
     #[serde(
         rename = "geo_attributes",
         default,
@@ -144,6 +154,8 @@ pub struct LocateDetailedEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub classification: Option<models::HighwayClassification>,
+    #[serde(rename = "hov_type", default, skip_serializing_if = "Option::is_none")]
+    pub hov_type: Option<models::LocateDetailedEdgeHovType>,
     /// Is the edge a toll road?
     #[serde(rename = "toll", default, skip_serializing_if = "Option::is_none")]
     pub toll: Option<bool>,
@@ -172,6 +184,8 @@ impl LocateDetailedEdge {
             traffic_signal: None,
             access_restriction: None,
             destination_only: None,
+            destination_only_hgv: None,
+            deadend: None,
             geo_attributes: None,
             start_restriction: None,
             cycle_lane: None,
@@ -183,6 +197,7 @@ impl LocateDetailedEdge {
             access: None,
             bridge: None,
             classification: None,
+            hov_type: None,
             toll: None,
             tunnel: None,
         }

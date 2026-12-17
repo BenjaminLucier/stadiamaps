@@ -26,6 +26,34 @@ pub struct SearchFilter {
         skip_serializing_if = "Option::is_none"
     )]
     pub exclude_ramp: Option<bool>,
+    /// Excludes toll roads when correlating the waypoint.
+    #[serde(
+        rename = "exclude_toll",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub exclude_toll: Option<bool>,
+    /// Excludes ferry edges when correlating the waypoint.
+    #[serde(
+        rename = "exclude_ferry",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub exclude_ferry: Option<bool>,
+    /// Excludes steps during correlation. Defaults to true for bicycle costing and false otherwise.
+    #[serde(
+        rename = "exclude_steps",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub exclude_steps: Option<bool>,
+    /// Excludes edges whose access restrictions are exceeded by the requested vehicle.
+    #[serde(
+        rename = "exclude_restricted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub exclude_restricted: Option<bool>,
     /// Excludes roads marked as closed
     #[serde(
         rename = "exclude_closures",
@@ -56,6 +84,10 @@ impl SearchFilter {
             exclude_tunnel: None,
             exclude_bridge: None,
             exclude_ramp: None,
+            exclude_toll: None,
+            exclude_ferry: None,
+            exclude_steps: None,
+            exclude_restricted: None,
             exclude_closures: None,
             min_road_class: None,
             max_road_class: None,

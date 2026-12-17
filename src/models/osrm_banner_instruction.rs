@@ -12,6 +12,9 @@ pub struct OsrmBannerInstruction {
     pub primary: models::OsrmBannerContent,
     #[serde(rename = "secondary", default, skip_serializing_if = "Option::is_none")]
     pub secondary: Option<models::OsrmBannerContent>,
+    /// Optional lane guidance for the upcoming maneuver in `components` of type `lane`.
+    #[serde(rename = "sub", default, skip_serializing_if = "Option::is_none")]
+    pub sub: Option<models::OsrmBannerContent>,
 }
 
 impl OsrmBannerInstruction {
@@ -21,6 +24,7 @@ impl OsrmBannerInstruction {
             distance_along_geometry,
             primary,
             secondary: None,
+            sub: None,
         }
     }
 }

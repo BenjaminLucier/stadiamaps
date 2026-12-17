@@ -18,7 +18,7 @@ Map tiles, styles and static map images are not covered.
 
 ```toml
 [dependencies]
-stadiamaps = "0.1"
+stadiamaps = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

@@ -29,6 +29,26 @@ pub struct RouteRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_instructions: Option<bool>,
+    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The OSRM format always includes lane data.
+    #[serde(
+        rename = "turn_lanes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub turn_lanes: Option<bool>,
+    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON format. The OSRM format always includes an `admins` array on each leg and includes `admin_index` on intersections by default. It omits the `admin_crossings` array.
+    #[serde(
+        rename = "admin_crossings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub admin_crossings: Option<bool>,
+    #[serde(
+        rename = "shape_format",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shape_format: Option<models::ExtendedDirectionsOptionsShapeFormat>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<models::AnnotationFilters>,
     /// An identifier to disambiguate requests (echoed by the server).
@@ -60,6 +80,13 @@ pub struct RouteRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub exclude_polygons: Option<Vec<Vec<Vec<f64>>>>,
+    /// Adjusts the cost of traversing roads matched to each input line. Factors above 1 discourage traversal. Factors below 1 favor traversal where the backend permits them. An omitted factor defaults to 1. Current road closures can affect how Valhalla matches line endpoints, regardless of the request's traffic profile.
+    #[serde(
+        rename = "linear_cost_factors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub linear_cost_factors: Option<Vec<models::LinearCostFactor>>,
     /// How many alternate routes are desired. Note that fewer or no alternates may be returned. Alternates are not yet supported on routes with more than 2 locations or on time-dependent routes.
     #[serde(
         rename = "alternates",
@@ -67,7 +94,7 @@ pub struct RouteRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub alternates: Option<i64>,
-    /// If greater than zero, attempts to include elevation along the route at regular intervals. The "native" internal resolution is 30m, so we recommend you use this when possible. This number is interpreted as either meters or feet depending on the unit parameter. Elevation for route sections containing a bridge or tunnel is interpolated linearly. This doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp artifacts from the surrounding terrain. This functionality is unique to the routing endpoints and is not available via the elevation API. NOTE: This has no effect on the OSRM response format.
+    /// If greater than zero, attempts to include elevation along the route at regular intervals. The "native" internal resolution is 30m, so we recommend you use this when possible. This number is interpreted as either meters or feet depending on the unit parameter.  Elevation for route sections containing a bridge or tunnel is interpolated linearly. This doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp artifacts from the surrounding terrain. This functionality is unique to the routing endpoints and is not available via the elevation API.  NOTE: This has no effect on the OSRM response format.
     #[serde(
         rename = "elevation_interval",
         default,
@@ -92,6 +119,9 @@ impl RouteRequest {
             directions_type: None,
             banner_instructions: None,
             voice_instructions: None,
+            turn_lanes: None,
+            admin_crossings: None,
+            shape_format: None,
             filters: None,
             id: None,
             locations,
@@ -100,6 +130,7 @@ impl RouteRequest {
             date_time: None,
             exclude_locations: None,
             exclude_polygons: None,
+            linear_cost_factors: None,
             alternates: None,
             elevation_interval: None,
             roundabout_exits: None,

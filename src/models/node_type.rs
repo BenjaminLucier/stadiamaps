@@ -6,10 +6,17 @@ crate::string_enum::string_enum! {
         Gate = "gate",
         Bollard = "bollard",
         TollBooth = "toll_booth",
+        TransitEgress = "transit_egress",
+        TransitStation = "transit_station",
         MultiUseTransitStop = "multi_use_transit_stop",
+        MultiUseTransitPlatform = "multi_use_transit_platform",
         BikeShare = "bike_share",
         Parking = "parking",
         MotorWayJunction = "motor_way_junction",
         BorderControl = "border_control",
+        TollGantry = "toll_gantry",
+        SumpBuster = "sump_buster",
+        BuildingEntrance = "building_entrance",
+        Elevator = "elevator",
     }
 }
