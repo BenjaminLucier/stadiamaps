@@ -11,7 +11,8 @@ pub struct OsrmBannerContent {
     pub r#type: Option<models::OsrmBannerContentType>,
     #[serde(rename = "modifier", default, skip_serializing_if = "Option::is_none")]
     pub modifier: Option<models::OsrmGuidanceModifier>,
-    /// A list of objects with additional context that allow for visual layout improvements beyond what's possible with plain text.
+    /// A list of objects with additional context that allow for visual layout improvements beyond
+    /// what's possible with plain text.
     #[serde(
         rename = "components",
         default,

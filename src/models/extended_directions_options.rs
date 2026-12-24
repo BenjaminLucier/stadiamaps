@@ -5,28 +5,33 @@ use crate::models;
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct ExtendedDirectionsOptions {
-    /// Optionally includes helpful banners with timing information for turn-by-turn navigation. This is only available in the OSRM format.
+    /// Optionally includes helpful banners with timing information for turn-by-turn navigation.
+    /// This is only available in the OSRM format.
     #[serde(
         rename = "banner_instructions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub banner_instructions: Option<bool>,
-    /// Optionally includes voice instructions with timing information for turn-by-turn navigation. This is only available in the OSRM format.
+    /// Optionally includes voice instructions with timing information for turn-by-turn navigation.
+    /// This is only available in the OSRM format.
     #[serde(
         rename = "voice_instructions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_instructions: Option<bool>,
-    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The OSRM format always includes lane data.
+    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The
+    /// OSRM format always includes lane data.
     #[serde(
         rename = "turn_lanes",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub turn_lanes: Option<bool>,
-    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON format. The OSRM format always includes an `admins` array on each leg and includes `admin_index` on intersections by default. It omits the `admin_crossings` array.
+    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON
+    /// format. The OSRM format always includes an `admins` array on each leg and includes
+    /// `admin_index` on intersections by default. It omits the `admin_crossings` array.
     #[serde(
         rename = "admin_crossings",
         default,

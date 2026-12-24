@@ -5,20 +5,26 @@ use crate::models;
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct GeocodingObject {
-    /// A URL containing attribution information. If you are not using Stadia Maps and our standard attribution already for your basemaps, you must include this attribution link somewhere in your website/app.
+    /// A URL containing attribution information. If you are not using Stadia Maps and our standard
+    /// attribution already for your basemaps, you must include this attribution link somewhere in
+    /// your website/app.
     #[serde(
         rename = "attribution",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub attribution: Option<String>,
-    /// Technical details of the query. This is most useful for debugging during development. See the full example for the list of properties; these should be self-explanatory, so we don't enumerate them in the spec.
+    /// Technical details of the query. This is most useful for debugging during development. See
+    /// the full example for the list of properties; these should be self-explanatory, so we don't
+    /// enumerate them in the spec.
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<std::collections::HashMap<String, serde_json::Value>>,
-    /// An array of non-critical warnings. This is normally for informational/debugging purposes and not a serious problem.
+    /// An array of non-critical warnings. This is normally for informational/debugging purposes and
+    /// not a serious problem.
     #[serde(rename = "warnings", default, skip_serializing_if = "Option::is_none")]
     pub warnings: Option<Vec<String>>,
-    /// An array of more serious errors (for example, omitting a required parameter). Don’t ignore these.
+    /// An array of more serious errors (for example, omitting a required parameter). Don’t ignore
+    /// these.
     #[serde(rename = "errors", default, skip_serializing_if = "Option::is_none")]
     pub errors: Option<Vec<String>>,
 }

@@ -12,7 +12,9 @@ pub struct OsrmRouteStep {
     /// The estimated travel time, in number of seconds.
     #[serde(rename = "duration")]
     pub duration: f64,
-    /// An encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm) with 6 digits of decimal precision (NOTE: most implementations default to 5).
+    /// An encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm) with 6 digits
+    /// of decimal precision (NOTE: most implementations default to 5).
     #[serde(rename = "geometry")]
     pub geometry: String,
     #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
@@ -23,7 +25,8 @@ pub struct OsrmRouteStep {
     /// A reference number of code for the segment being traversed.
     #[serde(rename = "ref", default, skip_serializing_if = "Option::is_none")]
     pub r#ref: Option<String>,
-    /// Pronunciation of the name (if available). The format of this varies by implementation/vendor.
+    /// Pronunciation of the name (if available). The format of this varies by
+    /// implementation/vendor.
     #[serde(
         rename = "pronunciation",
         default,
@@ -56,7 +59,8 @@ pub struct OsrmRouteStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub rotary_name: Option<String>,
-    /// Pronunciation of the rotary name (if available). The format of this varies by implementation/vendor.
+    /// Pronunciation of the rotary name (if available). The format of this varies by
+    /// implementation/vendor.
     #[serde(
         rename = "rotary_pronunciation",
         default,
@@ -76,7 +80,8 @@ pub struct OsrmRouteStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_instructions: Option<Vec<models::OsrmVoiceInstruction>>,
-    /// A list of announcements which should be displayed prominently on screen at various points along the maneuver.
+    /// A list of announcements which should be displayed prominently on screen at various points
+    /// along the maneuver.
     #[serde(
         rename = "bannerInstructions",
         default,
@@ -89,7 +94,8 @@ pub struct OsrmRouteStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub speed_limit_sign: Option<models::OsrmRouteStepSpeedLimitSign>,
-    /// The unit of measure that is used locally along the step. This may be different from the unit used in maxspeed annotations, and is provided so that apps can localize their display.
+    /// The unit of measure that is used locally along the step. This may be different from the unit
+    /// used in maxspeed annotations, and is provided so that apps can localize their display.
     #[serde(
         rename = "speedLimitUnit",
         default,

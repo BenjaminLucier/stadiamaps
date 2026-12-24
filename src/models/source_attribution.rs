@@ -5,7 +5,8 @@ use crate::models;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct SourceAttribution {
-    /// A URL where you can submit changes to the source data for a place (e.g. edit on OpenStreetMap, Foursquare Placemaker, etc.).
+    /// A URL where you can submit changes to the source data for a place (e.g. edit on
+    /// OpenStreetMap, Foursquare Placemaker, etc.).
     #[serde(rename = "fixit_url", default, skip_serializing_if = "Option::is_none")]
     pub fixit_url: Option<String>,
     /// The source identifier.

@@ -5,13 +5,20 @@ use crate::models;
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct GeocodingGeoJsonProperties {
-    /// A scoped GID for this result. This can be passed to the place endpoint. Note that these are not always stable long-term.
+    /// A scoped GID for this result. This can be passed to the place endpoint. Note that these are
+    /// not always stable long-term.
     #[serde(rename = "gid", default, skip_serializing_if = "Option::is_none")]
     pub gid: Option<String>,
-    /// An ID referencing the original data source (specified via source) for the result. These IDs are specific to the source that they originated from. For example, in the case of OSM, these typically look like way/123 or point/123.
+    /// An ID referencing the original data source (specified via source) for the result. These IDs
+    /// are specific to the source that they originated from. For example, in the case of OSM, these
+    /// typically look like way/123 or point/123.
     #[serde(rename = "source_id", default, skip_serializing_if = "Option::is_none")]
     pub source_id: Option<String>,
-    /// A full, human-readable label. However, you may not necessarily want to use this; be sure to read the docs for name, locality, and region before making a decision. This field is mostly localized. The order of components is generally locally correct (ex: for an address in South Korea, the house number appears after the street name). However, components will use a request language equivalent if one exists (ex: Seoul instead of 서울 if lang=en).
+    /// A full, human-readable label. However, you may not necessarily want to use this; be sure to
+    /// read the docs for name, locality, and region before making a decision. This field is mostly
+    /// localized. The order of components is generally locally correct (ex: for an address in South
+    /// Korea, the house number appears after the street name). However, components will use a
+    /// request language equivalent if one exists (ex: Seoul instead of 서울 if lang=en).
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "layer", default, skip_serializing_if = "Option::is_none")]
@@ -19,7 +26,10 @@ pub struct GeocodingGeoJsonProperties {
     /// The ID of the data source that the result came from.
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
-    /// The name of the place, the street address including house number, or label of similar relevance. If your app is localized to a specific region, you may get better display results by combining name, locality OR region (or neither?), and postal code together in the local format. Experiment with what works best for your use case.
+    /// The name of the place, the street address including house number, or label of similar
+    /// relevance. If your app is localized to a specific region, you may get better display results
+    /// by combining name, locality OR region (or neither?), and postal code together in the local
+    /// format. Experiment with what works best for your use case.
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "accuracy", default, skip_serializing_if = "Option::is_none")]
@@ -86,7 +96,8 @@ pub struct GeocodingGeoJsonProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub housenumber: Option<String>,
-    /// The city, village, town, etc. that the place / address is part of. Note that values may not always match postal or local conventions perfectly.
+    /// The city, village, town, etc. that the place / address is part of. Note that values may not
+    /// always match postal or local conventions perfectly.
     #[serde(rename = "locality", default, skip_serializing_if = "Option::is_none")]
     pub locality: Option<String>,
     #[serde(
@@ -95,7 +106,8 @@ pub struct GeocodingGeoJsonProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub locality_gid: Option<String>,
-    /// Administrative divisions between localities and regions. Useful for disambiguating nearby results with similar names.
+    /// Administrative divisions between localities and regions. Useful for disambiguating nearby
+    /// results with similar names.
     #[serde(rename = "county", default, skip_serializing_if = "Option::is_none")]
     pub county: Option<String>,
     #[serde(
@@ -104,7 +116,8 @@ pub struct GeocodingGeoJsonProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub county_gid: Option<String>,
-    /// Typically the first administrative division within a country. For example, a US state or a Canadian province.
+    /// Typically the first administrative division within a country. For example, a US state or a
+    /// Canadian province.
     #[serde(rename = "region", default, skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
     /// The abbreviation for the region (e.g. PA for the US state of Pennsylvania).
@@ -116,7 +129,8 @@ pub struct GeocodingGeoJsonProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub region_gid: Option<String>,
-    /// In many countries, this is the lowest level of government. Sometimes interchangeable with locality.
+    /// In many countries, this is the lowest level of government. Sometimes interchangeable with
+    /// locality.
     #[serde(
         rename = "localadmin",
         default,
@@ -135,7 +149,8 @@ pub struct GeocodingGeoJsonProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub match_type: Option<models::GeocodingGeoJsonPropertiesMatchType>,
-    /// The level of confidence that the result matches what the user searched for. Only available on forward geocoding endpoints.
+    /// The level of confidence that the result matches what the user searched for. Only available
+    /// on forward geocoding endpoints.
     #[serde(
         rename = "confidence",
         default,

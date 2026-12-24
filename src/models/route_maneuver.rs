@@ -5,7 +5,56 @@ use crate::models;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct RouteManeuver {
-    /// The type of route maneuver.  | Code | Type                                | |------|-------------------------------------| | 0    | None                                | | 1    | Start                               | | 2    | Start right                         | | 3    | Start left                          | | 4    | Destination                         | | 5    | Destination right                   | | 6    | Destination left                    | | 7    | Becomes                             | | 8    | Continue                            | | 9    | Slight right                        | | 10   | Right                               | | 11   | Sharp right                         | | 12   | U-turn right                        | | 13   | U-turn left                         | | 14   | Sharp left                          | | 15   | Left                                | | 16   | Slight left                         | | 17   | Ramp straight                       | | 18   | Ramp right                          | | 19   | Ramp left                           | | 20   | Exit right                          | | 21   | Exit left                           | | 22   | Stay straight                       | | 23   | Stay right                          | | 24   | Stay left                           | | 25   | Merge                               | | 26   | Enter roundabout                    | | 27   | Exit roundabout                     | | 28   | Enter ferry                         | | 29   | Exit ferry                          | | 30   | Transit                             | | 31   | Transit transfer                    | | 32   | Transit remain on                   | | 33   | Transit connection start            | | 34   | Transit connection transfer         | | 35   | Transit connection destination      | | 36   | Post-transit connection destination | | 37   | Merge right                         | | 38   | Merge left                          | | 39   | Enter elevator                      | | 40   | Enter stairs                        | | 41   | Enter escalator                     | | 42   | Enter building                      | | 43   | Exit building                       | | 44   | Change level                        | | 45   | Park vehicle                        |
+    /// The type of route maneuver.
+    ///
+    /// | Code | Type                                |
+    /// |------|-------------------------------------|
+    /// | 0    | None                                |
+    /// | 1    | Start                               |
+    /// | 2    | Start right                         |
+    /// | 3    | Start left                          |
+    /// | 4    | Destination                         |
+    /// | 5    | Destination right                   |
+    /// | 6    | Destination left                    |
+    /// | 7    | Becomes                             |
+    /// | 8    | Continue                            |
+    /// | 9    | Slight right                        |
+    /// | 10   | Right                               |
+    /// | 11   | Sharp right                         |
+    /// | 12   | U-turn right                        |
+    /// | 13   | U-turn left                         |
+    /// | 14   | Sharp left                          |
+    /// | 15   | Left                                |
+    /// | 16   | Slight left                         |
+    /// | 17   | Ramp straight                       |
+    /// | 18   | Ramp right                          |
+    /// | 19   | Ramp left                           |
+    /// | 20   | Exit right                          |
+    /// | 21   | Exit left                           |
+    /// | 22   | Stay straight                       |
+    /// | 23   | Stay right                          |
+    /// | 24   | Stay left                           |
+    /// | 25   | Merge                               |
+    /// | 26   | Enter roundabout                    |
+    /// | 27   | Exit roundabout                     |
+    /// | 28   | Enter ferry                         |
+    /// | 29   | Exit ferry                          |
+    /// | 30   | Transit                             |
+    /// | 31   | Transit transfer                    |
+    /// | 32   | Transit remain on                   |
+    /// | 33   | Transit connection start            |
+    /// | 34   | Transit connection transfer         |
+    /// | 35   | Transit connection destination      |
+    /// | 36   | Post-transit connection destination |
+    /// | 37   | Merge right                         |
+    /// | 38   | Merge left                          |
+    /// | 39   | Enter elevator                      |
+    /// | 40   | Enter stairs                        |
+    /// | 41   | Enter escalator                     |
+    /// | 42   | Enter building                      |
+    /// | 43   | Exit building                       |
+    /// | 44   | Change level                        |
+    /// | 45   | Park vehicle                        |
     #[serde(rename = "type")]
     pub r#type: i64,
     /// The written maneuver instruction.
@@ -25,14 +74,16 @@ pub struct RouteManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub verbal_succinct_transition_instruction: Option<String>,
-    /// Text suitable for use as a verbal navigation alert immediately prior to the maneuver transition.
+    /// Text suitable for use as a verbal navigation alert immediately prior to the maneuver
+    /// transition.
     #[serde(
         rename = "verbal_pre_transition_instruction",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub verbal_pre_transition_instruction: Option<String>,
-    /// Text suitable for use as a verbal navigation alert immediately after to the maneuver transition.
+    /// Text suitable for use as a verbal navigation alert immediately after to the maneuver
+    /// transition.
     #[serde(
         rename = "verbal_post_transition_instruction",
         default,
@@ -46,7 +97,8 @@ pub struct RouteManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub street_names: Option<Vec<String>>,
-    /// A list of street names at the beginning of the maneuver, if they are different from the names at the end.
+    /// A list of street names at the beginning of the maneuver, if they are different from the
+    /// names at the end.
     #[serde(
         rename = "begin_street_names",
         default,
@@ -79,7 +131,11 @@ pub struct RouteManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub bearing_after: Option<i64>,
-    /// Turn lanes on the approach to this maneuver, in left-to-right order as seen by the driver. Included when turn lanes are requested and we have data for at least two lanes on the approach. `active` highlights recommended lanes and `valid` lists usable alternatives. Each lane entry has at most one of these fields. When both are absent, there is no particular "best" lane.
+    /// Turn lanes on the approach to this maneuver, in left-to-right order as seen by the driver.
+    /// Included when turn lanes are requested and we have data for at least two lanes on the
+    /// approach. `active` highlights recommended lanes and `valid` lists usable alternatives. Each
+    /// lane entry has at most one of these fields. When both are absent, there is no particular
+    /// "best" lane.
     #[serde(rename = "lanes", default, skip_serializing_if = "Option::is_none")]
     pub lanes: Option<Vec<models::RouteManeuverLanesInner>>,
     /// True any portion of the maneuver is subject to a toll.
@@ -110,7 +166,8 @@ pub struct RouteManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub depart_instruction: Option<String>,
-    /// Text suitable for use as a verbal departure time instruction (typically used in a transit maneuver).
+    /// Text suitable for use as a verbal departure time instruction (typically used in a transit
+    /// maneuver).
     #[serde(
         rename = "verbal_depart_instruction",
         default,
@@ -124,7 +181,8 @@ pub struct RouteManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub arrive_instruction: Option<String>,
-    /// Text suitable for use as a verbal departure time instruction (typically used in a transit maneuver).
+    /// Text suitable for use as a verbal departure time instruction (typically used in a transit
+    /// maneuver).
     #[serde(
         rename = "verbal_arrive_instruction",
         default,
@@ -138,7 +196,8 @@ pub struct RouteManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub transit_info: Option<std::collections::HashMap<String, serde_json::Value>>,
-    /// True if the `verbal_pre_transition_instruction` has been appended with the verbal instruction of the next maneuver.
+    /// True if the `verbal_pre_transition_instruction` has been appended with the verbal
+    /// instruction of the next maneuver.
     #[serde(
         rename = "verbal_multi_cue",
         default,

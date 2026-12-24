@@ -7,19 +7,23 @@ use crate::models;
 pub struct RouteLeg {
     #[serde(rename = "maneuvers", default, skip_serializing_if = "Option::is_none")]
     pub maneuvers: Option<Vec<models::RouteManeuver>>,
-    /// An encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm) with 6 digits of decimal precision (NOTE: Most implementations default to 5!).
+    /// An encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm) with 6 digits
+    /// of decimal precision (NOTE: Most implementations default to 5!).
     #[serde(rename = "shape")]
     pub shape: String,
     #[serde(rename = "summary")]
     pub summary: models::RouteSummary,
-    /// The sampling distance between elevation values along the route. This echoes the request parameter having the same name (converted to `units` if necessary).
+    /// The sampling distance between elevation values along the route. This echoes the request
+    /// parameter having the same name (converted to `units` if necessary).
     #[serde(
         rename = "elevation_interval",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub elevation_interval: Option<f64>,
-    /// An array of elevation values sampled every `elevation_interval`. Units are either metric or imperial depending on the value of `units`.
+    /// An array of elevation values sampled every `elevation_interval`. Units are either metric or
+    /// imperial depending on the value of `units`.
     #[serde(rename = "elevation", default, skip_serializing_if = "Option::is_none")]
     pub elevation: Option<Vec<f64>>,
 }

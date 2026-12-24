@@ -13,21 +13,27 @@ pub struct HighwayAndTollCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub toll_booth_cost: Option<i64>,
-    /// A penalty (in seconds) applied to the route cost when a toll booth is encountered. This penalty can be used to reduce the likelihood of suggesting a route with toll booths unless absolutely necessary.
+    /// A penalty (in seconds) applied to the route cost when a toll booth is encountered. This
+    /// penalty can be used to reduce the likelihood of suggesting a route with toll booths unless
+    /// absolutely necessary.
     #[serde(
         rename = "toll_booth_penalty",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub toll_booth_penalty: Option<i64>,
-    /// A measure of willingness to take highways. Values near 0 attempt to avoid highways, and values near 1 will favour them. Note that as some routes may be impossible without highways, 0 does not guarantee avoidance of them.
+    /// A measure of willingness to take highways. Values near 0 attempt to avoid highways, and
+    /// values near 1 will favour them. Note that as some routes may be impossible without highways,
+    /// 0 does not guarantee avoidance of them.
     #[serde(
         rename = "use_highways",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub use_highways: Option<f64>,
-    /// A measure of willingness to take toll roads. Values near 0 attempt to avoid tolls, and values near 1 will favour them. Note that as some routes may be impossible without tolls, 0 does not guarantee avoidance of them.
+    /// A measure of willingness to take toll roads. Values near 0 attempt to avoid tolls, and
+    /// values near 1 will favour them. Note that as some routes may be impossible without tolls, 0
+    /// does not guarantee avoidance of them.
     #[serde(rename = "use_tolls", default, skip_serializing_if = "Option::is_none")]
     pub use_tolls: Option<f64>,
 }

@@ -18,7 +18,9 @@ pub struct LocateEdge {
     pub percent_along: f64,
     #[serde(rename = "side_of_street")]
     pub side_of_street: models::LocateEdgeSideOfStreet,
-    /// A base64-encoded [OpenLR location reference](https://www.openlr-association.com/fileadmin/user_upload/openlr-whitepaper_v1.5.pdf), for a graph edge of the road network matched by the query.
+    /// A base64-encoded [OpenLR location
+    /// reference](https://www.openlr-association.com/fileadmin/user_upload/openlr-whitepaper_v1.5.pdf),
+    /// for a graph edge of the road network matched by the query.
     #[serde(
         rename = "linear_reference",
         default,

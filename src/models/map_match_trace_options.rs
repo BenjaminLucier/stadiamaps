@@ -33,7 +33,11 @@ pub struct MapMatchTraceOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub interpolation_distance: Option<f64>,
-    /// Penalizes turns from one road segment to next. For a pedestrian trace, you may see a back-and-forth motion along the streets of your path with the default settings. Try increasing the turn penalty factor to 500 to reduce jitter in the output. Note that if GPS accuracy is already good, increasing this above the default will usually negatively affect the quality of map matching.
+    /// Penalizes turns from one road segment to next. For a pedestrian trace, you may see a
+    /// back-and-forth motion along the streets of your path with the default settings. Try
+    /// increasing the turn penalty factor to 500 to reduce jitter in the output. Note that if GPS
+    /// accuracy is already good, increasing this above the default will usually negatively affect
+    /// the quality of map matching.
     #[serde(
         rename = "turn_penalty_factor",
         default,

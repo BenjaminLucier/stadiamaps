@@ -2,7 +2,9 @@
 
 use crate::models;
 
-/// Optional additional information from the underlying data source (ex: OSM). This includes select fields. The most useful fields are mapped in the definition here, but others may be available.
+/// Optional additional information from the underlying data source (ex: OSM). This includes
+/// select fields. The most useful fields are mapped in the definition here, but others may be
+/// available.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct GeocodingGeoJsonPropertiesAddendum {

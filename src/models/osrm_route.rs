@@ -11,7 +11,9 @@ pub struct OsrmRoute {
     /// The estimated travel time, in number of seconds.
     #[serde(rename = "duration")]
     pub duration: f64,
-    /// An encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that the polyline is encoded with 6 digits of precision rather than the default 5!
+    /// An encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that
+    /// the polyline is encoded with 6 digits of precision rather than the default 5!
     #[serde(rename = "geometry")]
     pub geometry: String,
     /// The total cost of the route computed by the routing engine.
@@ -30,7 +32,8 @@ pub struct OsrmRoute {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_locale: Option<models::RoutingLanguages>,
-    /// Base64-encoded OpenLR location references, one per graph edge in traversal order. This is only included for requests with `linear_references` set to `true`.
+    /// Base64-encoded OpenLR location references, one per graph edge in traversal order. This is
+    /// only included for requests with `linear_references` set to `true`.
     #[serde(
         rename = "linear_references",
         default,

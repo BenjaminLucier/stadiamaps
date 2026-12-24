@@ -8,10 +8,13 @@ pub struct TraceAttributesRequest {
     /// An identifier to disambiguate requests (echoed by the server).
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    /// REQUIRED if `encoded_polyline` is not present. Note that `break` type locations are only supported when `shape_match` is set to `map_match`.
+    /// REQUIRED if `encoded_polyline` is not present. Note that `break` type locations are only
+    /// supported when `shape_match` is set to `map_match`.
     #[serde(rename = "shape", default, skip_serializing_if = "Option::is_none")]
     pub shape: Option<Vec<models::MapMatchWaypoint>>,
-    /// REQUIRED if `shape` is not present. An encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that the polyline must be encoded with 6 digits of precision rather than the default 5!
+    /// REQUIRED if `shape` is not present. An encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that
+    /// the polyline must be encoded with 6 digits of precision rather than the default 5!
     #[serde(
         rename = "encoded_polyline",
         default,
@@ -34,10 +37,21 @@ pub struct TraceAttributesRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub shape_match: Option<models::ShapeMatch>,
-    /// If present, provides either a whitelist or a blacklist of keys to include/exclude in the response. This key is optional, and if omitted from the request, all available info will be returned.
+    /// If present, provides either a whitelist or a blacklist of keys to include/exclude in the
+    /// response. This key is optional, and if omitted from the request, all available info will be
+    /// returned.
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<models::TraceAttributeFilterOptions>,
-    /// If greater than zero, attempts to include elevation along the route at regular intervals. The "native" internal resolution is 30m, so we recommend you use this when possible. This number is interpreted as either meters or feet depending on the unit parameter.  Elevation for route sections containing a bridge or tunnel is interpolated linearly. This doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp artifacts from the surrounding terrain. This functionality is unique to the routing endpoints and is not available via the elevation API.  NOTE: This has no effect on the OSRM response format.
+    /// If greater than zero, attempts to include elevation along the route at regular intervals.
+    /// The "native" internal resolution is 30m, so we recommend you use this when possible. This
+    /// number is interpreted as either meters or feet depending on the unit parameter.
+    ///
+    /// Elevation for route sections containing a bridge or tunnel is interpolated linearly. This
+    /// doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp
+    /// artifacts from the surrounding terrain. This functionality is unique to the routing
+    /// endpoints and is not available via the elevation API.
+    ///
+    /// NOTE: This has no effect on the OSRM response format.
     #[serde(
         rename = "elevation_interval",
         default,

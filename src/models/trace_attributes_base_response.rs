@@ -8,10 +8,13 @@ pub struct TraceAttributesBaseResponse {
     /// The list of edges matched along the path.
     #[serde(rename = "edges", default, skip_serializing_if = "Option::is_none")]
     pub edges: Option<Vec<models::TraceEdge>>,
-    /// The set of administrative regions matched along the path. Rather than repeating this information for every end node, the admins in this list are referenced by index.
+    /// The set of administrative regions matched along the path. Rather than repeating this
+    /// information for every end node, the admins in this list are referenced by index.
     #[serde(rename = "admins", default, skip_serializing_if = "Option::is_none")]
     pub admins: Option<Vec<models::AdminRegion>>,
-    /// List of match results when using the map_snap shape match algorithm. There is a one-to-one correspondence with the input set of latitude, longitude coordinates and this list of match results.
+    /// List of match results when using the map_snap shape match algorithm. There is a one-to-one
+    /// correspondence with the input set of latitude, longitude coordinates and this list of match
+    /// results.
     #[serde(
         rename = "matched_points",
         default,
@@ -24,7 +27,9 @@ pub struct TraceAttributesBaseResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub osm_changeset: Option<i64>,
-    /// The encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm) of the matched path.
+    /// The encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm) of the
+    /// matched path.
     #[serde(rename = "shape", default, skip_serializing_if = "Option::is_none")]
     pub shape: Option<String>,
     #[serde(

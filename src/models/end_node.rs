@@ -59,7 +59,8 @@ pub struct EndNode {
         skip_serializing_if = "Option::is_none"
     )]
     pub transition_time: Option<f64>,
-    /// The intersection's relative impact on the transition to the next edge. Absent on the final edge.
+    /// The intersection's relative impact on the transition to the next edge. Absent on the final
+    /// edge.
     #[serde(
         rename = "stop_impact",
         default,

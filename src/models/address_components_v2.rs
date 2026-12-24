@@ -13,7 +13,10 @@ pub struct AddressComponentsV2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub cross_street: Option<String>,
-    /// The house / building number.  Note that, despite the name, this is not strictly numeric. Values such as 30-1 and 11A may be valid building/house numbers in some areas.
+    /// The house / building number.
+    ///
+    /// Note that, despite the name, this is not strictly numeric. Values such as 30-1 and 11A may
+    /// be valid building/house numbers in some areas.
     #[serde(rename = "number", default, skip_serializing_if = "Option::is_none")]
     pub number: Option<String>,
     /// The postal code.

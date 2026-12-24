@@ -8,10 +8,13 @@ pub struct MapMatchRequest {
     /// An identifier to disambiguate requests (echoed by the server).
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    /// REQUIRED if `encoded_polyline` is not present. Note that `break` type locations are only supported when `shape_match` is set to `map_match`.
+    /// REQUIRED if `encoded_polyline` is not present. Note that `break` type locations are only
+    /// supported when `shape_match` is set to `map_match`.
     #[serde(rename = "shape", default, skip_serializing_if = "Option::is_none")]
     pub shape: Option<Vec<models::MapMatchWaypoint>>,
-    /// REQUIRED if `shape` is not present. An encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that the polyline must be encoded with 6 digits of precision rather than the default 5!
+    /// REQUIRED if `shape` is not present. An encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that
+    /// the polyline must be encoded with 6 digits of precision rather than the default 5!
     #[serde(
         rename = "encoded_polyline",
         default,
@@ -44,28 +47,33 @@ pub struct MapMatchRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub directions_type: Option<models::DirectionsType>,
-    /// Optionally includes helpful banners with timing information for turn-by-turn navigation. This is only available in the OSRM format.
+    /// Optionally includes helpful banners with timing information for turn-by-turn navigation.
+    /// This is only available in the OSRM format.
     #[serde(
         rename = "banner_instructions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub banner_instructions: Option<bool>,
-    /// Optionally includes voice instructions with timing information for turn-by-turn navigation. This is only available in the OSRM format.
+    /// Optionally includes voice instructions with timing information for turn-by-turn navigation.
+    /// This is only available in the OSRM format.
     #[serde(
         rename = "voice_instructions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_instructions: Option<bool>,
-    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The OSRM format always includes lane data.
+    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The
+    /// OSRM format always includes lane data.
     #[serde(
         rename = "turn_lanes",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub turn_lanes: Option<bool>,
-    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON format. The OSRM format always includes an `admins` array on each leg and includes `admin_index` on intersections by default. It omits the `admin_crossings` array.
+    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON
+    /// format. The OSRM format always includes an `admins` array on each leg and includes
+    /// `admin_index` on intersections by default. It omits the `admin_crossings` array.
     #[serde(
         rename = "admin_crossings",
         default,
@@ -80,17 +88,20 @@ pub struct MapMatchRequest {
     pub shape_format: Option<models::ExtendedDirectionsOptionsShapeFormat>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<models::AnnotationFilters>,
-    /// The timestamp at the start of the trace. Combined with `durations`, this provides a way to include timing information for an `encoded_polyline` trace.
+    /// The timestamp at the start of the trace. Combined with `durations`, this provides a way to
+    /// include timing information for an `encoded_polyline` trace.
     #[serde(
         rename = "begin_time",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub begin_time: Option<i64>,
-    /// Durations in seconds between successive trace points. The array must have one fewer entry than the trace.
+    /// Durations in seconds between successive trace points. The array must have one fewer entry
+    /// than the trace.
     #[serde(rename = "durations", default, skip_serializing_if = "Option::is_none")]
     pub durations: Option<Vec<f64>>,
-    /// If true, the input timestamps or durations should be used when computing elapsed time for each edge along the matched path rather than the routing algorithm estimates.
+    /// If true, the input timestamps or durations should be used when computing elapsed time for
+    /// each edge along the matched path rather than the routing algorithm estimates.
     #[serde(
         rename = "use_timestamps",
         default,
@@ -103,14 +114,26 @@ pub struct MapMatchRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub trace_options: Option<models::MapMatchTraceOptions>,
-    /// If true, the response will include a `linear_references` value that contains an array of base64-encoded [OpenLR location references](https://www.openlr-association.com/fileadmin/user_upload/openlr-whitepaper_v1.5.pdf), one for each graph edge of the road network matched by the trace.
+    /// If true, the response will include a `linear_references` value that contains an array of
+    /// base64-encoded [OpenLR location
+    /// references](https://www.openlr-association.com/fileadmin/user_upload/openlr-whitepaper_v1.5.pdf),
+    /// one for each graph edge of the road network matched by the trace.
     #[serde(
         rename = "linear_references",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub linear_references: Option<bool>,
-    /// If greater than zero, attempts to include elevation along the route at regular intervals. The "native" internal resolution is 30m, so we recommend you use this when possible. This number is interpreted as either meters or feet depending on the unit parameter.  Elevation for route sections containing a bridge or tunnel is interpolated linearly. This doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp artifacts from the surrounding terrain. This functionality is unique to the routing endpoints and is not available via the elevation API.  NOTE: This has no effect on the OSRM response format.
+    /// If greater than zero, attempts to include elevation along the route at regular intervals.
+    /// The "native" internal resolution is 30m, so we recommend you use this when possible. This
+    /// number is interpreted as either meters or feet depending on the unit parameter.
+    ///
+    /// Elevation for route sections containing a bridge or tunnel is interpolated linearly. This
+    /// doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp
+    /// artifacts from the surrounding terrain. This functionality is unique to the routing
+    /// endpoints and is not available via the elevation API.
+    ///
+    /// NOTE: This has no effect on the OSRM response format.
     #[serde(
         rename = "elevation_interval",
         default,

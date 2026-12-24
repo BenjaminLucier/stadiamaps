@@ -11,7 +11,9 @@ pub struct WofContextComponent {
         skip_serializing_if = "Option::is_none"
     )]
     pub abbreviation: Option<String>,
-    /// A globally unique identifier for a feature. Note: these are not stable for all datasets! For example, OSM features may be deleted and re-added with a new ID. Others like Who's on First guarantee stability long term.
+    /// A globally unique identifier for a feature. Note: these are not stable for all datasets! For
+    /// example, OSM features may be deleted and re-added with a new ID. Others like Who's on First
+    /// guarantee stability long term.
     #[serde(rename = "gid")]
     pub gid: String,
     #[serde(rename = "name")]

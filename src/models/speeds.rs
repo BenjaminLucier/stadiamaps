@@ -5,22 +5,26 @@ use crate::models;
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct Speeds {
-    /// Does this edge have predicted (historical) speed records? Always false in nearest_roads v1; use trace_attributes for traffic details.
+    /// Does this edge have predicted (historical) speed records? Always false in nearest_roads v1;
+    /// use trace_attributes for traffic details.
     #[serde(rename = "predicted", default, skip_serializing_if = "Option::is_none")]
     pub predicted: Option<bool>,
-    /// Speed when there is heavy traffic, in kph. Always zero in nearest_roads v1; use trace_attributes for traffic details.
+    /// Speed when there is heavy traffic, in kph. Always zero in nearest_roads v1; use
+    /// trace_attributes for traffic details.
     #[serde(
         rename = "constrained_flow",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub constrained_flow: Option<i64>,
-    /// Speed when there is no traffic, in kph. Always zero in nearest_roads v1; use trace_attributes for traffic details.
+    /// Speed when there is no traffic, in kph. Always zero in nearest_roads v1; use
+    /// trace_attributes for traffic details.
     #[serde(rename = "free_flow", default, skip_serializing_if = "Option::is_none")]
     pub free_flow: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::SpeedsType>,
-    /// The default speed used for calculations. NOTE: Values greater than 250 are used for special cases and should not be treated as literal.
+    /// The default speed used for calculations. NOTE: Values greater than 250 are used for special
+    /// cases and should not be treated as literal.
     #[serde(rename = "default", default, skip_serializing_if = "Option::is_none")]
     pub default: Option<i64>,
 }

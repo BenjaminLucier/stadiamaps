@@ -8,10 +8,13 @@ pub struct MatrixResponse {
     /// An identifier to disambiguate requests (echoed by the server).
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    /// The list of starting locations determined by snapping to the nearest appropriate point on the road network for the routing profile. All locations appear in the same order as the input.
+    /// The list of starting locations determined by snapping to the nearest appropriate point on
+    /// the road network for the routing profile. All locations appear in the same order as the
+    /// input.
     #[serde(rename = "sources")]
     pub sources: Vec<models::MatrixResponseWaypoint>,
-    /// The list of ending locations determined by snapping to the nearest appropriate point on the road network for the routing profile. All locations appear in the same order as the input.
+    /// The list of ending locations determined by snapping to the nearest appropriate point on the
+    /// road network for the routing profile. All locations appear in the same order as the input.
     #[serde(rename = "targets")]
     pub targets: Vec<models::MatrixResponseWaypoint>,
     /// The matrix of connections. Each row represents one source, with columns in target order.

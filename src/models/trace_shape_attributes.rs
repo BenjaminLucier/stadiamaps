@@ -2,7 +2,9 @@
 
 use crate::models;
 
-/// Attributes for individual segments or ranges of the matched shape. The segments are consecutive coordinate pairs in the decoded shape array. The first entry represents shape[0] to shape[1], the second entry represents shape[1] to shape[2] and so on.
+/// Attributes for individual segments or ranges of the matched shape. The segments are
+/// consecutive coordinate pairs in the decoded shape array. The first entry represents shape[0]
+/// to shape[1], the second entry represents shape[1] to shape[2] and so on.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct TraceShapeAttributes {

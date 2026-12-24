@@ -2,7 +2,9 @@
 
 use crate::models;
 
-/// Detailed information about intersections that the route traverses. For every step, the first intersection is at the location of the maneuver. Additional intersections will be provided for every road or path traversed until the next step.
+/// Detailed information about intersections that the route traverses. For every step, the first
+/// intersection is at the location of the maneuver. Additional intersections will be provided
+/// for every road or path traversed until the next step.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct OsrmIntersection {
@@ -14,16 +16,25 @@ pub struct OsrmIntersection {
     pub bearings: Vec<i64>,
     #[serde(rename = "classes", default, skip_serializing_if = "Option::is_none")]
     pub classes: Option<Vec<models::OsrmIntersectionClass>>,
-    /// A list of entry flags, which map 1:1 to the bearings. A value of true indicates that the respective road could be entered on a valid route. False indicates that the turn onto the respective road would violate a restriction.
+    /// A list of entry flags, which map 1:1 to the bearings. A value of true indicates that the
+    /// respective road could be entered on a valid route. False indicates that the turn onto the
+    /// respective road would violate a restriction.
     #[serde(rename = "entry")]
     pub entry: Vec<bool>,
-    /// An index into bearings/entry array. Used to calculate the bearing just before the turn. Namely, the clockwise angle from true north to the direction of travel immediately before the maneuver/passing the intersection. Bearings are given relative to the intersection. To get the bearing in the direction of driving, the bearing has to be rotated by a value of 180. The value is not supplied for depart maneuvers.
+    /// An index into bearings/entry array. Used to calculate the bearing just before the turn.
+    /// Namely, the clockwise angle from true north to the direction of travel immediately before
+    /// the maneuver/passing the intersection. Bearings are given relative to the intersection. To
+    /// get the bearing in the direction of driving, the bearing has to be rotated by a value
+    /// of 180. The value is not supplied for depart maneuvers.
     #[serde(rename = "in", default, skip_serializing_if = "Option::is_none")]
     pub r#in: Option<i64>,
-    /// An index into bearings/entry array. Used to calculate the bearing just after the turn. Namely, the clockwise angle from true north to the direction of travel immediately after the maneuver/passing the intersection. This is not supplied for arrive maneuvers.
+    /// An index into bearings/entry array. Used to calculate the bearing just after the turn.
+    /// Namely, the clockwise angle from true north to the direction of travel immediately after the
+    /// maneuver/passing the intersection. This is not supplied for arrive maneuvers.
     #[serde(rename = "out", default, skip_serializing_if = "Option::is_none")]
     pub out: Option<i64>,
-    /// Available turn lanes at the intersection. May be omitted if no lane information is available for the intersection.
+    /// Available turn lanes at the intersection. May be omitted if no lane information is available
+    /// for the intersection.
     #[serde(rename = "lanes", default, skip_serializing_if = "Option::is_none")]
     pub lanes: Option<Vec<models::OsrmLane>>,
     /// The index into the admin boundaries list on the route leg.

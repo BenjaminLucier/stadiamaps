@@ -12,7 +12,10 @@ pub struct LocateEdgeInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub mean_elevation: Option<f64>,
-    /// An encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that the polyline is always encoded with 6 digits of precision, whereas most implementations default to 5.
+    /// An encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that
+    /// the polyline is always encoded with 6 digits of precision, whereas most implementations
+    /// default to 5.
     #[serde(rename = "shape")]
     pub shape: String,
     /// A list of names that the edge goes by.
@@ -43,7 +46,18 @@ pub struct LocateEdgeInfo {
     /// Individual floor levels or inclusive ranges of levels associated with the edge.
     #[serde(rename = "levels", default, skip_serializing_if = "Option::is_none")]
     pub levels: Option<Vec<models::LevelOrRange>>,
-    /// Speed limits that apply during specific times. Each key is a schedule in the road's local time. A schedule can include a date range, days of the week, and a 24-hour time range. When no schedule matches, use the base `speed_limit`. This field is omitted when no conditional limits are available.  For example, `"Jun-Aug Su,Sa 08:00-20:00": 70` means 70 km/h on weekends from 08:00 to 20:00 during June through August. A time range such as `19:00-06:00` runs overnight.  These schedules come from OpenStreetMap's [`maxspeed:conditional` tag](https://wiki.openstreetmap.org/wiki/Key:maxspeed:conditional) and use a subset of the [`opening_hours` syntax](https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification).
+    /// Speed limits that apply during specific times. Each key is a schedule in the road's local
+    /// time. A schedule can include a date range, days of the week, and a 24-hour time range. When
+    /// no schedule matches, use the base `speed_limit`. This field is omitted when no conditional
+    /// limits are available.
+    ///
+    /// For example, `"Jun-Aug Su,Sa 08:00-20:00": 70` means 70 km/h on weekends from 08:00 to 20:00
+    /// during June through August. A time range such as `19:00-06:00` runs overnight.
+    ///
+    /// These schedules come from OpenStreetMap's [`maxspeed:conditional`
+    /// tag](https://wiki.openstreetmap.org/wiki/Key:maxspeed:conditional) and use a subset of the
+    /// [`opening_hours`
+    /// syntax](https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification).
     #[serde(
         rename = "conditional_speed_limits",
         default,

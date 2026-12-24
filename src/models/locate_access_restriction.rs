@@ -46,7 +46,22 @@ pub struct LocateAccessRestriction {
     /// Whether access to a destination on this edge is exempt.
     #[serde(rename = "except_destination")]
     pub except_destination: bool,
-    /// The restriction's limit or access rule. Its meaning depends on the restriction `type`.  | `type` | Meaning of `value` | | --- | --- | | `hazmat` | Boolean. `true` permits vehicles carrying hazardous materials under this rule, and `false` prohibits them. | | `max_height`, `max_width`, `max_length` | Maximum vehicle dimension in meters. | | `max_weight` | Maximum total vehicle weight in metric tons. | | `max_axle_load` | Maximum weight per axle in metric tons. | | `max_axles` | Maximum number of axles, as a whole number. | | `timed_allowed` | An object containing `time_domain`. Access is allowed only during the encoded schedule, subject to other restrictions. | | `timed_denied` | An object containing `time_domain`. Access is prohibited during the encoded schedule. | | `destination_allowed` | An object containing `time_domain`. Access is limited to destination traffic during the encoded schedule. | | `unsupported` | A number with no defined public meaning. |  For example a `type` of `max_height` with a value of `3.8` means a vehicle height limit of 3.8 meters.
+    /// The restriction's limit or access rule. Its meaning depends on the restriction `type`.
+    ///
+    /// | `type` | Meaning of `value` |
+    /// | --- | --- |
+    /// | `hazmat` | Boolean. `true` permits vehicles carrying hazardous materials under this rule, and `false` prohibits them. |
+    /// | `max_height`, `max_width`, `max_length` | Maximum vehicle dimension in meters. |
+    /// | `max_weight` | Maximum total vehicle weight in metric tons. |
+    /// | `max_axle_load` | Maximum weight per axle in metric tons. |
+    /// | `max_axles` | Maximum number of axles, as a whole number. |
+    /// | `timed_allowed` | An object containing `time_domain`. Access is allowed only during the encoded schedule, subject to other restrictions. |
+    /// | `timed_denied` | An object containing `time_domain`. Access is prohibited during the encoded schedule. |
+    /// | `destination_allowed` | An object containing `time_domain`. Access is limited to destination traffic during the encoded schedule. |
+    /// | `unsupported` | A number with no defined public meaning. |
+    ///
+    /// For example a `type` of `max_height` with a value of `3.8` means a vehicle height limit of
+    /// 3.8 meters.
     #[serde(rename = "value")]
     pub value: models::RestrictionValue,
 }

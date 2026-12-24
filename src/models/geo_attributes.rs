@@ -8,14 +8,16 @@ pub struct GeoAttributes {
     /// Curvature factor.
     #[serde(rename = "curvature", default, skip_serializing_if = "Option::is_none")]
     pub curvature: Option<i64>,
-    /// The maximum downward slope. Uses 1 degree precision for slopes to -16 degrees, and 4 degree precision afterwards (up to a max of -76 degrees).
+    /// The maximum downward slope. Uses 1 degree precision for slopes to -16 degrees, and 4 degree
+    /// precision afterwards (up to a max of -76 degrees).
     #[serde(
         rename = "max_down_slope",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub max_down_slope: Option<f64>,
-    /// The maximum upward slope. Uses 1 degree precision for slopes to 16 degrees, and 4 degree precision afterwards (up to a max of 76 degrees).
+    /// The maximum upward slope. Uses 1 degree precision for slopes to 16 degrees, and 4 degree
+    /// precision afterwards (up to a max of 76 degrees).
     #[serde(
         rename = "max_up_slope",
         default,

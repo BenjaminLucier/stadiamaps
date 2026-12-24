@@ -22,27 +22,36 @@ pub struct IsochroneRequest {
     pub date_time: Option<models::TimeConstraintV1>,
     #[serde(rename = "contours")]
     pub contours: Vec<models::Contour>,
-    /// If true, the generated GeoJSON will use polygons. The default is to use LineStrings. Polygon output makes it easier to render overlapping areas in some visualization tools (such as MapLibre renderers).
+    /// If true, the generated GeoJSON will use polygons. The default is to use LineStrings. Polygon
+    /// output makes it easier to render overlapping areas in some visualization tools (such as
+    /// MapLibre renderers).
     #[serde(rename = "polygons", default, skip_serializing_if = "Option::is_none")]
     pub polygons: Option<bool>,
-    /// A value in the range [0, 1] which will be used to smooth out or remove smaller contours. A value of 1 will only return the largest contour for a given time value. A value of 0.5 drops any contours that are less than half the area of the largest contour in the set of contours for that same time value.
+    /// A value in the range [0, 1] which will be used to smooth out or remove smaller contours. A
+    /// value of 1 will only return the largest contour for a given time value. A value of 0.5 drops
+    /// any contours that are less than half the area of the largest contour in the set of contours
+    /// for that same time value.
     #[serde(rename = "denoise", default, skip_serializing_if = "Option::is_none")]
     pub denoise: Option<f64>,
-    /// The value in meters to be used as a tolerance for Douglas-Peucker generalization. When omitted, Valhalla chooses a tolerance based on the isochrone grid.
+    /// The value in meters to be used as a tolerance for Douglas-Peucker generalization. When
+    /// omitted, Valhalla chooses a tolerance based on the isochrone grid.
     #[serde(
         rename = "generalize",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub generalize: Option<f64>,
-    /// If true, then the output GeoJSON will include the input locations as two MultiPoint features: one for the exact input coordinates, and a second for the route network node location that the point was snapped to.
+    /// If true, then the output GeoJSON will include the input locations as two MultiPoint
+    /// features: one for the exact input coordinates, and a second for the route network node
+    /// location that the point was snapped to.
     #[serde(
         rename = "show_locations",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub show_locations: Option<bool>,
-    /// Expands toward the provided locations to show where a trip could start. An arrive-at time also selects reverse expansion.
+    /// Expands toward the provided locations to show where a trip could start. An arrive-at time
+    /// also selects reverse expansion.
     #[serde(rename = "reverse", default, skip_serializing_if = "Option::is_none")]
     pub reverse: Option<bool>,
 }
