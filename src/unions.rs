@@ -63,7 +63,8 @@ impl TimeDomain {
     }
 }
 
-/// The limit or access rule of a [`LocateAccessRestriction`](crate::models::LocateAccessRestriction).
+/// The limit or access rule of a
+/// [`LocateAccessRestriction`](crate::models::LocateAccessRestriction).
 ///
 /// What it means depends on the restriction's `type`: a boolean for `hazmat`, a number for the
 /// `max_*` types, and a [`TimeDomain`] for the timed and destination types.

@@ -37,7 +37,10 @@ pub enum Error {
     },
 
     /// Stadia Maps returned an error: a non-2xx status, or a geocoding response that lists errors.
-    #[error("Stadia Maps API error from {endpoint} (HTTP {status}): {}", message.as_deref().unwrap_or("no error details"))]
+    #[error(
+        "Stadia Maps API error from {endpoint} (HTTP {status}): {}",
+        message.as_deref().unwrap_or("no error details")
+    )]
     #[non_exhaustive]
     Api {
         /// The path of the endpoint, such as `geocoding/v1/search`.
