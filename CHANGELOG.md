@@ -6,6 +6,13 @@ All notable changes to this crate are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.2](https://github.com/BenjaminLucier/stadiamaps/compare/v0.2.1...v0.2.2) - 2026-12-24
+
+### Fixed
+
+- show a plain-text error body in the error message ([#18](https://github.com/BenjaminLucier/stadiamaps/pull/18))
+- reject a base URL with a username or password ([#17](https://github.com/BenjaminLucier/stadiamaps/pull/17))
+
 ## [0.2.1](https://github.com/BenjaminLucier/stadiamaps/compare/v0.2.0...v0.2.1) - 2026-12-24
 
 ### Fixed
