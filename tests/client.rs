@@ -58,6 +58,22 @@ fn debug_output_hides_the_key() {
     assert!(!format!("{:?}", builder.build().unwrap()).contains(API_KEY));
 }
 
+#[test]
+fn debug_output_hides_credentials_in_the_base_url() {
+    for base_url in [
+        "https://user:hunter2@proxy.example/api?token=hunter2",
+        "https://user:hunter2@not a host",
+    ] {
+        let builder = Client::builder(API_KEY).base_url(base_url);
+        assert!(!format!("{builder:?}").contains("hunter2"));
+        if let Ok(client) = builder.build() {
+            let debug = format!("{client:?}");
+            assert!(!debug.contains("hunter2"));
+            assert!(debug.contains("https://proxy.example/api/"));
+        }
+    }
+}
+
 #[tokio::test]
 async fn each_error_shape_gives_its_message() {
     for (body, expected) in [

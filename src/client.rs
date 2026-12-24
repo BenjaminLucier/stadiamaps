@@ -37,7 +37,7 @@ pub struct Client {
 impl fmt::Debug for Client {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Client")
-            .field("base_url", &self.base_url.as_str())
+            .field("base_url", &without_credentials(&self.base_url))
             .finish_non_exhaustive()
     }
 }
@@ -119,12 +119,23 @@ impl Client {
 }
 
 /// Configures and builds a [`Client`]. Created by [`Client::builder`].
-#[derive(Debug)]
 #[must_use]
 pub struct ClientBuilder {
     api_key: SecretString,
     base_url: String,
     timeout: Option<Duration>,
+}
+
+impl fmt::Debug for ClientBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let base_url = parse_base_url(&self.base_url)
+            .map_or_else(|_| "[invalid]".to_owned(), |url| without_credentials(&url));
+        f.debug_struct("ClientBuilder")
+            .field("api_key", &self.api_key)
+            .field("base_url", &base_url)
+            .field("timeout", &self.timeout)
+            .finish()
+    }
 }
 
 impl ClientBuilder {
@@ -185,4 +196,13 @@ fn parse_base_url(raw: &str) -> Result<Url> {
     url.set_query(None);
     url.set_fragment(None);
     Ok(url)
+}
+
+/// The URL without the username and password that one for a proxy can hold.
+fn without_credentials(url: &Url) -> String {
+    let mut url = url.clone();
+    // These only fail for a URL that can't have credentials.
+    let _ = url.set_username("");
+    let _ = url.set_password(None);
+    url.into()
 }
