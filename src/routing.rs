@@ -22,9 +22,9 @@
 //!
 //! # Response formats
 //!
-//! [`route`](RoutingApi::route) and [`optimized_route`](RoutingApi::optimized_route) return
-//! Valhalla's compact format. Their `_osrm` versions return the OSRM format, which has banner and
-//! voice instructions for turn-by-turn navigation.
+//! [`route`](RoutingApi::route), [`optimized_route`](RoutingApi::optimized_route) and
+//! [`map_match`](RoutingApi::map_match) return Valhalla's compact format. Their `_osrm` versions
+//! return the OSRM format, which has banner and voice instructions for turn-by-turn navigation.
 
 use std::future::Future;
 
@@ -35,9 +35,9 @@ use crate::error::{Result, unimplemented};
 pub use crate::models::{
     Contour, CostingModel, CostingOptions, DistanceUnit, IsochroneRequest, IsochroneResponse,
     LocateObject, MapMatchRequest, MapMatchRouteResponse, MatrixRequest, MatrixResponse,
-    MatrixWaypoint, NearestRoadsRequest, OptimizedRouteRequest, OsrmRouteResponse, RouteLeg,
-    RouteManeuver, RouteRequest, RouteResponse, RouteTrip, RoutingWaypoint, TimeConstraintV1,
-    TraceAttributesRequest, TraceAttributesResponse,
+    MatrixWaypoint, NearestRoadsRequest, OptimizedRouteRequest, OsrmMapMatchResponse,
+    OsrmRouteResponse, RouteLeg, RouteManeuver, RouteRequest, RouteResponse, RouteTrip,
+    RoutingWaypoint, TimeConstraintV1, TraceAttributesRequest, TraceAttributesResponse,
 };
 use crate::models::{Coordinate, MapMatchWaypoint, TimeConstraintV1Type};
 use crate::polyline;
@@ -111,6 +111,36 @@ pub trait RoutingApi: Send + Sync {
         unimplemented("map_match", request)
     }
 
+    /// As [`map_match`](Self::map_match), in the OSRM format. `POST /map_match/v1`
+    ///
+    /// The response has one tracepoint per input point, `None` where the point matched no road,
+    /// and one matching per route found along the track.
+    ///
+    /// ```no_run
+    /// use stadiamaps::routing::{CostingModel, MapMatchRequest};
+    /// use stadiamaps::{Client, RoutingApi};
+    ///
+    /// # async fn run(client: Client, track: &str) -> stadiamaps::Result<()> {
+    /// let request = MapMatchRequest::from_polyline(track, CostingModel::Pedestrian);
+    /// let matched = client.map_match_osrm(&request).await?;
+    /// for matching in &matched.matchings {
+    ///     println!("{} m in {} s", matching.distance, matching.duration);
+    /// }
+    /// for (index, tracepoint) in matched.tracepoints.iter().enumerate() {
+    ///     match tracepoint {
+    ///         Some(point) => println!("{index}: moved {} m", point.distance),
+    ///         None => println!("{index}: no match"),
+    ///     }
+    /// }
+    /// # Ok(()) }
+    /// ```
+    fn map_match_osrm(
+        &self,
+        request: &MapMatchRequest,
+    ) -> impl Future<Output = Result<OsrmMapMatchResponse>> + Send {
+        unimplemented("map_match_osrm", request)
+    }
+
     /// Gets the attributes of the roads along a track. `POST /trace_attributes/v1`
     fn trace_attributes(
         &self,
@@ -154,6 +184,10 @@ impl RoutingApi for Client {
 
     async fn map_match(&self, request: &MapMatchRequest) -> Result<MapMatchRouteResponse> {
         self.post("map_match/v1", request).await
+    }
+
+    async fn map_match_osrm(&self, request: &MapMatchRequest) -> Result<OsrmMapMatchResponse> {
+        self.post("map_match/v1", &Osrm::new(request)).await
     }
 
     async fn trace_attributes(

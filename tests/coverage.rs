@@ -54,10 +54,9 @@ async fn every_operation_in_the_spec_has_a_method() {
     client.time_distance_matrix(&matrix).await.unwrap_err();
     let isochrone = IsochroneRequest::new(vec![point()], auto(), vec![Contour::minutes(5.0)]);
     client.isochrone(&isochrone).await.unwrap_err();
-    client
-        .map_match(&MapMatchRequest::from_polyline("", auto()))
-        .await
-        .unwrap_err();
+    let map_match = MapMatchRequest::from_polyline("", auto());
+    client.map_match(&map_match).await.unwrap_err();
+    client.map_match_osrm(&map_match).await.unwrap_err();
     let trace = TraceAttributesRequest::from_shape(vec![point().into()], auto());
     client.trace_attributes(&trace).await.unwrap_err();
 

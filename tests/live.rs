@@ -163,6 +163,7 @@ async fn routing_answers() {
     let shape = route.trip.legs[0].shape.clone();
     let request = MapMatchRequest::from_polyline(shape.clone(), walk.clone());
     in_plan(client.map_match(&request).await);
+    in_plan(client.map_match_osrm(&request).await);
 
     let points = route.trip.legs[0].coordinates().unwrap();
     let points = points.into_iter().map(MapMatchWaypoint::from).collect();
