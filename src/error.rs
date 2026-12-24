@@ -3,7 +3,7 @@
 use std::time::Duration;
 
 use reqwest::StatusCode;
-use reqwest::header::{HeaderMap, RETRY_AFTER};
+use reqwest::header::{CONTENT_TYPE, HeaderMap, RETRY_AFTER};
 use serde_json::Value;
 
 /// A `Result` alias using this crate's [`Error`].
@@ -47,7 +47,8 @@ pub enum Error {
         endpoint: &'static str,
         /// The HTTP status code.
         status: u16,
-        /// What the API said went wrong, if the body had a message.
+        /// What the API said went wrong, if the body had a message. A plain-text body is its own
+        /// message, cut to 200 characters.
         message: Option<String>,
         /// The `Retry-After` header, if present and given in seconds.
         retry_after: Option<Duration>,
@@ -118,9 +119,10 @@ impl Error {
         Self::Api {
             endpoint,
             status: status.as_u16(),
-            message: serde_json::from_slice(body)
-                .ok()
-                .and_then(|body| message(&body)),
+            message: match serde_json::from_slice(body) {
+                Ok(body) => message(&body),
+                Err(_) => plain_text(headers, body),
+            },
             retry_after: headers
                 .get(RETRY_AFTER)
                 .and_then(|value| value.to_str().ok()?.trim().parse().ok())
@@ -145,6 +147,23 @@ fn message(body: &Value) -> Option<String> {
     ]
     .into_iter()
     .find_map(|value| value.as_str().map(str::to_owned))
+}
+
+/// The start of a plain-text body, such as a proxy's `error code: 1015`. Other types, such as an
+/// HTML error page, say nothing useful in their first characters.
+fn plain_text(headers: &HeaderMap, body: &[u8]) -> Option<String> {
+    const MAX_CHARS: usize = 200;
+    let content_type = headers.get(CONTENT_TYPE)?.to_str().ok()?;
+    let essence = content_type.split(';').next()?.trim();
+    if !essence.eq_ignore_ascii_case("text/plain") {
+        return None;
+    }
+    let text = String::from_utf8_lossy(body);
+    let text = text.trim();
+    match text.char_indices().nth(MAX_CHARS) {
+        Some((end, _)) => Some(format!("{}…", &text[..end])),
+        None => (!text.is_empty()).then(|| text.to_owned()),
+    }
 }
 
 /// The default body of the API traits' methods. Takes the request only so that it counts as used.
