@@ -11,7 +11,8 @@ pub struct OsrmVoiceInstruction {
     /// The plain-text announcement.
     #[serde(rename = "announcement")]
     pub announcement: String,
-    /// The announcement in Speech Synthesis Markup Language (SSML). Supported TTS engines include Amazon Polly and Apple's AVSpeechSynthesizer.
+    /// The announcement in Speech Synthesis Markup Language (SSML). Supported TTS engines include
+    /// Amazon Polly and Apple's AVSpeechSynthesizer.
     #[serde(
         rename = "ssmlAnnouncement",
         default,

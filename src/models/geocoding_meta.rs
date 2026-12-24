@@ -10,7 +10,10 @@ pub struct GeocodingMeta {
     /// Errors encountered serving the request (if any).
     #[serde(rename = "error", default, skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
-    /// An object containing all valid, parsed query parameters.  For example, this will contain text and possibly other parameters for an autocomplete query. This will not be present for invalid requests.
+    /// An object containing all valid, parsed query parameters.
+    ///
+    /// For example, this will contain text and possibly other parameters for an autocomplete query.
+    /// This will not be present for invalid requests.
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<serde_json::Value>,
 }

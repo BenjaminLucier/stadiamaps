@@ -12,21 +12,24 @@ pub struct ManeuverSign {
         skip_serializing_if = "Option::is_none"
     )]
     pub exit_number_elements: Option<Vec<models::ManeuverSignElement>>,
-    /// A list of exit branch elements. The text is a subsequent road name or route number after the sign.
+    /// A list of exit branch elements. The text is a subsequent road name or route number after the
+    /// sign.
     #[serde(
         rename = "exit_branch_elements",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub exit_branch_elements: Option<Vec<models::ManeuverSignElement>>,
-    /// A list of exit name elements. The text is the interchange identifier (used more frequently outside the US).
+    /// A list of exit name elements. The text is the interchange identifier (used more frequently
+    /// outside the US).
     #[serde(
         rename = "exit_toward_elements",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub exit_toward_elements: Option<Vec<models::ManeuverSignElement>>,
-    /// A list of exit name elements. The text is the location where the road ahead goes (typically a city, but occasionally a road name or route number).
+    /// A list of exit name elements. The text is the location where the road ahead goes (typically
+    /// a city, but occasionally a road name or route number).
     #[serde(
         rename = "exit_name_elements",
         default,

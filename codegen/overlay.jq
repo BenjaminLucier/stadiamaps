@@ -47,6 +47,32 @@ def optional_if_nullable:
 def has_nullable_items:
   type == "object" and (has("x-rust-type") | not) and (.items? | is_nullable);
 
+# The generator turns the newlines of a description into spaces, which breaks tables, lists and
+# paragraphs, so lines are separated by U+2028 and generate.sh splits them again. Paragraphs and list
+# items are wrapped at 92 columns, which leaves room for a field's indented `/// `.
+def starts_block: test("^\\s*([-*+>] |#+ |[0-9]+[.)] |[|]|$)");
+
+def wrap_line:
+  if startswith("|") or length <= 92 then .
+  else
+    capture("^(?<indent>\\s*(?<bullet>[-*+] )?)(?<text>.*)$")
+    | (.indent | gsub("[^ ]"; " ")) as $hang
+    # A word that would start a list or a heading stays with the word before it.
+    | (.text | gsub(" (?<word>([-*+>]|#+|[0-9]+[.)])( |$))"; "\u00a0\(.word)")) as $text
+    | reduce ($text | splits(" +")) as $word ({lines: [], line: null};
+        if .line == null then .line = $word
+        elif (.line + " " + $word | length) <= 92 - ($hang | length) then .line += " " + $word
+        else .lines += [.line] | .line = $word end) as $wrapped
+    | .indent + ($wrapped.lines + [$wrapped.line] | join("\u2028" + $hang) | gsub("\u00a0"; " "))
+  end;
+
+def format_doc:
+  reduce (split("\n")[] | sub("\\s+$"; "")) as $line ([];
+    if length == 0 or .[-1] == "" or ($line | starts_block) or (.[-1] | startswith("|"))
+    then . + [$line]
+    else .[-1] += " " + ($line | ltrimstr(" ")) end)
+  | map(wrap_line) | join("\u2028");
+
 # Requests and responses are hand-written methods; only the models are generated.
 .paths = {}
 
@@ -119,3 +145,6 @@ def has_nullable_items:
 | walk(if type == "object" and .type? == "integer" then .format = "int64"
     elif type == "object" and .type? == "number" then .format = "double"
     else . end)
+
+| walk(if type == "object" and (.description? | type == "string")
+    then .description |= (sub("\\s+$"; "") | format_doc) else . end)

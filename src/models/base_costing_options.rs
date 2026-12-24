@@ -16,7 +16,9 @@ pub struct BaseCostingOptions {
     /// The estimated cost (in seconds) when a gate is encountered.
     #[serde(rename = "gate_cost", default, skip_serializing_if = "Option::is_none")]
     pub gate_cost: Option<i64>,
-    /// A penalty (in seconds) applied to the route cost when a gate is encountered. This penalty can be used to reduce the likelihood of suggesting a route with gates unless absolutely necessary.
+    /// A penalty (in seconds) applied to the route cost when a gate is encountered. This penalty
+    /// can be used to reduce the likelihood of suggesting a route with gates unless absolutely
+    /// necessary.
     #[serde(
         rename = "gate_penalty",
         default,
@@ -30,21 +32,26 @@ pub struct BaseCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub country_crossing_cost: Option<i64>,
-    /// A penalty applied to transitions to international border crossings. This penalty can be used to reduce the likelihood of suggesting a route with border crossings unless absolutely necessary.
+    /// A penalty applied to transitions to international border crossings. This penalty can be used
+    /// to reduce the likelihood of suggesting a route with border crossings unless absolutely
+    /// necessary.
     #[serde(
         rename = "country_crossing_penalty",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub country_crossing_penalty: Option<i64>,
-    /// A penalty applied to transitions to service roads. This penalty can be used to reduce the likelihood of suggesting a route with service roads unless absolutely necessary. The default penalty is 15 for cars, busses, motor scooters, and motorcycles; and zero for others.
+    /// A penalty applied to transitions to service roads. This penalty can be used to reduce the
+    /// likelihood of suggesting a route with service roads unless absolutely necessary. The default
+    /// penalty is 15 for cars, busses, motor scooters, and motorcycles; and zero for others.
     #[serde(
         rename = "service_penalty",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub service_penalty: Option<i64>,
-    /// A factor that multiplies the cost when service roads are encountered. The default is 1.2 for cars and busses, and 1 for trucks, motor scooters, and motorcycles.
+    /// A factor that multiplies the cost when service roads are encountered. The default is 1.2 for
+    /// cars and busses, and 1 for trucks, motor scooters, and motorcycles.
     #[serde(
         rename = "service_factor",
         default,
@@ -58,31 +65,39 @@ pub struct BaseCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub destination_only_penalty: Option<f64>,
-    /// A measure of willingness to take living streets. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without living streets, 0 does not guarantee avoidance of them. The default value is 0 for trucks; 0.1 for other motor vehicles; 0.5 for bicycles; and 0.6 for pedestrians.
+    /// A measure of willingness to take living streets. Values near 0 attempt to avoid them, and
+    /// values near 1 will favour them. Note that as some routes may be impossible without living
+    /// streets, 0 does not guarantee avoidance of them. The default value is 0 for trucks; 0.1 for
+    /// other motor vehicles; 0.5 for bicycles; and 0.6 for pedestrians.
     #[serde(
         rename = "use_living_streets",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub use_living_streets: Option<f64>,
-    /// A measure of willingness to take ferries. Values near 0 attempt to avoid ferries, and values near 1 will favour them. Note that as some routes may be impossible without ferries, 0 does not guarantee avoidance of them.
+    /// A measure of willingness to take ferries. Values near 0 attempt to avoid ferries, and values
+    /// near 1 will favour them. Note that as some routes may be impossible without ferries, 0 does
+    /// not guarantee avoidance of them.
     #[serde(rename = "use_ferry", default, skip_serializing_if = "Option::is_none")]
     pub use_ferry: Option<f64>,
-    /// If set to true, ignores any restrictions (eg: turn and conditional restrictions). Useful for matching GPS traces to the road network regardless of restrictions.
+    /// If set to true, ignores any restrictions (eg: turn and conditional restrictions). Useful for
+    /// matching GPS traces to the road network regardless of restrictions.
     #[serde(
         rename = "ignore_restrictions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_restrictions: Option<bool>,
-    /// If set to true, ignores most restrictions (eg: turn and conditional restrictions), but still respects restrictions that impact vehicle safety such as weight and size.
+    /// If set to true, ignores most restrictions (eg: turn and conditional restrictions), but still
+    /// respects restrictions that impact vehicle safety such as weight and size.
     #[serde(
         rename = "ignore_non_vehicular_restrictions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_non_vehicular_restrictions: Option<bool>,
-    /// If set to true, ignores directional restrictions on roads. Useful for matching GPS traces to the road network regardless of restrictions.
+    /// If set to true, ignores directional restrictions on roads. Useful for matching GPS traces to
+    /// the road network regardless of restrictions.
     #[serde(
         rename = "ignore_oneways",
         default,
@@ -110,14 +125,18 @@ pub struct BaseCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub alley_penalty: Option<f64>,
-    /// The estimated cost (in seconds) when a rail ferry is encountered. Applies to auto, bus, taxi, and truck costing.
+    /// The estimated cost (in seconds) when a rail ferry is encountered. Applies to auto, bus,
+    /// taxi, and truck costing.
     #[serde(
         rename = "rail_ferry_cost",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub rail_ferry_cost: Option<i64>,
-    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries, and values near 1 will favor them. Note that as some routes may be impossible without rail ferries, 0 does not guarantee avoidance of them. Applies to auto, bus, taxi, and truck costing.
+    /// A measure of willingness to take rail ferries. Values near 0 attempt to avoid rail ferries,
+    /// and values near 1 will favor them. Note that as some routes may be impossible without rail
+    /// ferries, 0 does not guarantee avoidance of them. Applies to auto, bus, taxi, and truck
+    /// costing.
     #[serde(
         rename = "use_rail_ferry",
         default,

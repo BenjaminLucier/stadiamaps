@@ -32,17 +32,24 @@ pub struct MatrixRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub costing_options: Option<models::CostingOptions>,
-    /// Time-dependent routing constraint applied globally. Cannot be combined with per-waypoint `date_time` on sources/targets.
+    /// Time-dependent routing constraint applied globally. Cannot be combined with per-waypoint
+    /// `date_time` on sources/targets.
     #[serde(rename = "date_time", default, skip_serializing_if = "Option::is_none")]
     pub date_time: Option<models::TimeConstraintV1>,
-    /// Only applicable to one-to-many or many-to-one requests. This defaults to all locations. When specified explicitly, this option allows a partial result to be returned. This is basically equivalent to "find the closest/best locations out of the full set." This can have a dramatic improvement for large requests.
+    /// Only applicable to one-to-many or many-to-one requests. This defaults to all locations. When
+    /// specified explicitly, this option allows a partial result to be returned. This is basically
+    /// equivalent to "find the closest/best locations out of the full set." This can have a
+    /// dramatic improvement for large requests.
     #[serde(
         rename = "matrix_locations",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub matrix_locations: Option<i64>,
-    /// Adjusts the cost of traversing roads matched to each input line. Factors above 1 discourage traversal. Factors below 1 favor traversal where the backend permits them. An omitted factor defaults to 1. Current road closures can affect how Valhalla matches line endpoints, regardless of the request's traffic profile.
+    /// Adjusts the cost of traversing roads matched to each input line. Factors above 1 discourage
+    /// traversal. Factors below 1 favor traversal where the backend permits them. An omitted factor
+    /// defaults to 1. Current road closures can affect how Valhalla matches line endpoints,
+    /// regardless of the request's traffic profile.
     #[serde(
         rename = "linear_cost_factors",
         default,

@@ -2,7 +2,12 @@
 
 use crate::models;
 
-/// The geographic context for a feature.  Note that while data sources and country codes are listed, this does not *necessarily* mean that the view is a specific hierarchy endorsed by that source. We generally attempt to present the same view as OpenStreetMap. Contact us if your use case requires a specific political view of the world.
+/// The geographic context for a feature.
+///
+/// Note that while data sources and country codes are listed, this does not *necessarily* mean
+/// that the view is a specific hierarchy endorsed by that source. We generally attempt to
+/// present the same view as OpenStreetMap. Contact us if your use case requires a specific
+/// political view of the world.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct Context {
@@ -20,7 +25,8 @@ pub struct Context {
         skip_serializing_if = "Option::is_none"
     )]
     pub iso_3166_a3: Option<String>,
-    /// The geographic context, with administrative hierarchy modeled using the Who's on First taxonomy.
+    /// The geographic context, with administrative hierarchy modeled using the Who's on First
+    /// taxonomy.
     #[serde(rename = "whosonfirst")]
     pub whosonfirst: models::WofContext,
 }

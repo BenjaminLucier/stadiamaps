@@ -15,7 +15,8 @@ pub struct GeocodingGeoJsonFeature {
         skip_serializing_if = "Option::is_none"
     )]
     pub properties: Option<models::GeocodingGeoJsonProperties>,
-    /// An array of 4 floating point numbers representing the (W, S, E, N) extremes of the features found.
+    /// An array of 4 floating point numbers representing the (W, S, E, N) extremes of the features
+    /// found.
     #[serde(rename = "bbox", default, skip_serializing_if = "Option::is_none")]
     pub bbox: Option<[f64; 4]>,
 }

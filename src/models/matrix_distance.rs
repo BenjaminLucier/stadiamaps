@@ -5,10 +5,18 @@ use crate::models;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct MatrixDistance {
-    /// The distance (in `units`) between the location in `sources` at `from_index` and the location in `targets` at `to_index`.  This value may be 0 in the case that the source and destination are the same, and `null` if no route was found between the locations.
+    /// The distance (in `units`) between the location in `sources` at `from_index` and the location
+    /// in `targets` at `to_index`.
+    ///
+    /// This value may be 0 in the case that the source and destination are the same, and `null` if
+    /// no route was found between the locations.
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<f64>,
-    /// The travel time (in seconds) between the location in `sources` at `from_index` and the location in `targets` at `to_index`.  This value may be 0 in the case that the source and destination are the same, and `null` if no route was found between the locations.
+    /// The travel time (in seconds) between the location in `sources` at `from_index` and the
+    /// location in `targets` at `to_index`.
+    ///
+    /// This value may be 0 in the case that the source and destination are the same, and `null` if
+    /// no route was found between the locations.
     #[serde(rename = "time", default, skip_serializing_if = "Option::is_none")]
     pub time: Option<i64>,
     /// The routing cost for this connection, or `null` if no route was found.
@@ -20,7 +28,8 @@ pub struct MatrixDistance {
     /// The index of the end location in the `targets` array.
     #[serde(rename = "to_index")]
     pub to_index: i64,
-    /// When a user will arrive at/depart from this location (when time-dependent routing is enabled).
+    /// When a user will arrive at/depart from this location (when time-dependent routing is
+    /// enabled).
     #[serde(rename = "date_time", default, skip_serializing_if = "Option::is_none")]
     pub date_time: Option<String>,
     /// The UTC offset associated with `date_time`.

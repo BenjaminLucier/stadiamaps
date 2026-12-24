@@ -14,14 +14,20 @@ pub struct PropertiesV2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub address_components: Option<models::AddressComponentsV2>,
-    /// The coarse-grained location of the place (e.g. Seoul, South Korea).  In search experiences, this is typically the second line of a result cell.
+    /// The coarse-grained location of the place (e.g. Seoul, South Korea).
+    ///
+    /// In search experiences, this is typically the second line of a result cell.
     #[serde(
         rename = "coarse_location",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub coarse_location: Option<String>,
-    /// The level of confidence (0.0 - 1.0) that the result is what you actually searched for.  This is not necessarily the same as relevance (results are returned sorted by relevance already), but rather how closely the explicit or inferred components match the result. This is only present for forward geocoding responses (not autocomplete or place details).
+    /// The level of confidence (0.0 - 1.0) that the result is what you actually searched for.
+    ///
+    /// This is not necessarily the same as relevance (results are returned sorted by relevance
+    /// already), but rather how closely the explicit or inferred components match the result. This
+    /// is only present for forward geocoding responses (not autocomplete or place details).
     #[serde(
         rename = "confidence",
         default,
@@ -33,21 +39,28 @@ pub struct PropertiesV2 {
     /// The distance from the search focus point, in kilometers.
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<f64>,
-    /// The address formatted as a single line, following local postal conventions for ordering and separators.
+    /// The address formatted as a single line, following local postal conventions for ordering and
+    /// separators.
     #[serde(
         rename = "formatted_address_line",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub formatted_address_line: Option<String>,
-    /// Address components split up into lines, following local postal conventions for ordering and separators.
+    /// Address components split up into lines, following local postal conventions for ordering and
+    /// separators.
     #[serde(
         rename = "formatted_address_lines",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub formatted_address_lines: Option<Vec<String>>,
-    /// The globally unique identifier for this result.  You can use this to uniquely identify a place, and to get the full details from the place details endpoint.  NOTE: While GIDs are unique, they may not necessarily be stable in all datasets.
+    /// The globally unique identifier for this result.
+    ///
+    /// You can use this to uniquely identify a place, and to get the full details from the place
+    /// details endpoint.
+    ///
+    /// NOTE: While GIDs are unique, they may not necessarily be stable in all datasets.
     #[serde(rename = "gid")]
     pub gid: String,
     #[serde(rename = "layer")]
@@ -59,7 +72,9 @@ pub struct PropertiesV2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub match_type: Option<models::MatchType>,
-    /// The best name for the place, accounting for request language preferences.  When building an autocomplete search experience, this is the primary display string.
+    /// The best name for the place, accounting for request language preferences.
+    ///
+    /// When building an autocomplete search experience, this is the primary display string.
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "precision")]

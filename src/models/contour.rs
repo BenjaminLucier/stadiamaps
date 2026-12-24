@@ -11,7 +11,8 @@ pub struct Contour {
     /// The distance in km for the contour. Mutually exclusive of time.
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<f64>,
-    /// The color for the output contour, specified as a hex value (without a leading `#`). If no color is specified, one will be assigned automatically.
+    /// The color for the output contour, specified as a hex value (without a leading `#`). If no
+    /// color is specified, one will be assigned automatically.
     #[serde(rename = "color", default, skip_serializing_if = "Option::is_none")]
     pub color: Option<String>,
 }

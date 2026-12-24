@@ -5,16 +5,19 @@ use crate::models;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct OsrmLane {
-    /// Directions indicated for this lane, as strings. A single lane can have multiple indications, such as `["straight", "left"]`.
+    /// Directions indicated for this lane, as strings. A single lane can have multiple indications,
+    /// such as `["straight", "left"]`.
     #[serde(rename = "indications")]
     pub indications: Vec<models::OsrmLaneIndication>,
     /// True if this lane is recommended for the current maneuver.
     #[serde(rename = "active")]
     pub active: bool,
-    /// True if this lane can be used for the current maneuver. Every active lane is valid, and other valid lanes are usable alternatives.
+    /// True if this lane can be used for the current maneuver. Every active lane is valid, and
+    /// other valid lanes are usable alternatives.
     #[serde(rename = "valid")]
     pub valid: bool,
-    /// The single direction to follow from this lane for the current maneuver, such as `left`. Present for valid lanes, including active ones.
+    /// The single direction to follow from this lane for the current maneuver, such as `left`.
+    /// Present for valid lanes, including active ones.
     #[serde(
         rename = "valid_indication",
         default,

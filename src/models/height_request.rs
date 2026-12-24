@@ -9,24 +9,32 @@ pub struct HeightRequest {
     /// An identifier to disambiguate requests (echoed by the server).
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    /// The path to get the height along, expressed as a sequence of coordinates.  REQUIRED if `encoded_polyline` is not present.
+    /// The path to get the height along, expressed as a sequence of coordinates.
+    ///
+    /// REQUIRED if `encoded_polyline` is not present.
     #[serde(rename = "shape", default, skip_serializing_if = "Option::is_none")]
     pub shape: Option<Vec<models::Coordinate>>,
-    /// An [encoded polyline string](https://developers.google.com/maps/documentation/utilities/polylinealgorithm).  REQUIRED if `shape` is not present.
+    /// An [encoded polyline
+    /// string](https://developers.google.com/maps/documentation/utilities/polylinealgorithm).
+    ///
+    /// REQUIRED if `shape` is not present.
     #[serde(
         rename = "encoded_polyline",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub encoded_polyline: Option<String>,
-    /// Specifies whether the polyline is encoded with 6 digit precision (polyline6) or 5 digit precision (polyline5).
+    /// Specifies whether the polyline is encoded with 6 digit precision (polyline6) or 5 digit
+    /// precision (polyline5).
     #[serde(
         rename = "shape_format",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub shape_format: Option<models::ShapeFormat>,
-    /// Controls whether the returned array is one-dimensional (height only) or two-dimensional (with a range and height). The range dimension can be used to generate a graph or steepness gradient along a route.
+    /// Controls whether the returned array is one-dimensional (height only) or two-dimensional
+    /// (with a range and height). The range dimension can be used to generate a graph or steepness
+    /// gradient along a route.
     #[serde(rename = "range", default, skip_serializing_if = "Option::is_none")]
     pub range: Option<bool>,
     /// The decimal precision (number of digits after the point) of the output.
@@ -36,7 +44,8 @@ pub struct HeightRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub height_precision: Option<i64>,
-    /// The distance at which the input polyline should be sampled to provide uniform distances between points. If not set, the input shape will be used as-is.
+    /// The distance at which the input polyline should be sampled to provide uniform distances
+    /// between points. If not set, the input shape will be used as-is.
     #[serde(
         rename = "resample_distance",
         default,

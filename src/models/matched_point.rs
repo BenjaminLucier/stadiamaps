@@ -13,7 +13,8 @@ pub struct MatchedPoint {
     pub lon: f64,
     #[serde(rename = "type")]
     pub r#type: models::MatchedPointType,
-    /// The index of the edge in the list of `edges`. This key will be missing if the point is unmatched.
+    /// The index of the edge in the list of `edges`. This key will be missing if the point is
+    /// unmatched.
     #[serde(
         rename = "edge_index",
         default,
@@ -34,14 +35,17 @@ pub struct MatchedPoint {
         skip_serializing_if = "Option::is_none"
     )]
     pub end_route_discontinuity: Option<bool>,
-    /// The distance along the associated edge for this matched point, expressed as a value between 0 and 1. For example, if the matched point is halfway along the edge, then the value will be 0.5. This key will be absent if the point is unmatched.
+    /// The distance along the associated edge for this matched point, expressed as a value between
+    /// 0 and 1. For example, if the matched point is halfway along the edge, then the value will be
+    /// 0.5. This key will be absent if the point is unmatched.
     #[serde(
         rename = "distance_along_edge",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub distance_along_edge: Option<f64>,
-    /// The distance in meters from the trace point to the matched point. This key will be absent if the point is unmatched.
+    /// The distance in meters from the trace point to the matched point. This key will be absent if
+    /// the point is unmatched.
     #[serde(
         rename = "distance_from_trace_point",
         default,

@@ -8,10 +8,13 @@ pub struct BaseTraceRequest {
     /// An identifier to disambiguate requests (echoed by the server).
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    /// REQUIRED if `encoded_polyline` is not present. Note that `break` type locations are only supported when `shape_match` is set to `map_match`.
+    /// REQUIRED if `encoded_polyline` is not present. Note that `break` type locations are only
+    /// supported when `shape_match` is set to `map_match`.
     #[serde(rename = "shape", default, skip_serializing_if = "Option::is_none")]
     pub shape: Option<Vec<models::MapMatchWaypoint>>,
-    /// REQUIRED if `shape` is not present. An encoded polyline (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that the polyline must be encoded with 6 digits of precision rather than the default 5!
+    /// REQUIRED if `shape` is not present. An encoded polyline
+    /// (https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Note that
+    /// the polyline must be encoded with 6 digits of precision rather than the default 5!
     #[serde(
         rename = "encoded_polyline",
         default,

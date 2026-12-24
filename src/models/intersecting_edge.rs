@@ -12,14 +12,16 @@ pub struct IntersectingEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub begin_heading: Option<i64>,
-    /// True if this intersecting edge at the end node has consistent names with the path from the other edge.
+    /// True if this intersecting edge at the end node has consistent names with the path from the
+    /// other edge.
     #[serde(
         rename = "from_edge_name_consistency",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub from_edge_name_consistency: Option<bool>,
-    /// True if this intersecting edge at the end node has consistent names with the path to the other edge.
+    /// True if this intersecting edge at the end node has consistent names with the path to the
+    /// other edge.
     #[serde(
         rename = "to_edge_name_consistency",
         default,

@@ -41,7 +41,8 @@ pub struct RouteSummary {
     /// Administrative regions visited along the leg, when `admin_crossings` is requested.
     #[serde(rename = "admins", default, skip_serializing_if = "Option::is_none")]
     pub admins: Option<Vec<models::AdminRegion>>,
-    /// Administrative boundaries crossed along the leg, included when requested and the leg has multiple regions.
+    /// Administrative boundaries crossed along the leg, included when requested and the leg has
+    /// multiple regions.
     #[serde(
         rename = "admin_crossings",
         default,

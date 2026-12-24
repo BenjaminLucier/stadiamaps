@@ -15,7 +15,8 @@ pub struct Administrative {
     /// The full country name.
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    /// The ISO 3166-2 code identifying the principal subdivision (ex: provinces or states) within a country.
+    /// The ISO 3166-2 code identifying the principal subdivision (ex: provinces or states) within a
+    /// country.
     #[serde(
         rename = "iso_3166-2",
         default,

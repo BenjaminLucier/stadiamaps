@@ -62,37 +62,53 @@ pub struct PedestrianCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub step_penalty: Option<i64>,
-    /// A measure of willingness to take ferries. Values near 0 attempt to avoid ferries, and values near 1 will favour them. Note that as some routes may be impossible without ferries, 0 does not guarantee avoidance of them.
+    /// A measure of willingness to take ferries. Values near 0 attempt to avoid ferries, and values
+    /// near 1 will favour them. Note that as some routes may be impossible without ferries, 0 does
+    /// not guarantee avoidance of them.
     #[serde(rename = "use_ferry", default, skip_serializing_if = "Option::is_none")]
     pub use_ferry: Option<f64>,
-    /// A measure of willingness to take living streets. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without living streets, 0 does not guarantee avoidance of them. The default value is 0 for trucks; 0.1 for other motor vehicles; 0.5 for bicycles; and 0.6 for pedestrians.
+    /// A measure of willingness to take living streets. Values near 0 attempt to avoid them, and
+    /// values near 1 will favour them. Note that as some routes may be impossible without living
+    /// streets, 0 does not guarantee avoidance of them. The default value is 0 for trucks; 0.1 for
+    /// other motor vehicles; 0.5 for bicycles; and 0.6 for pedestrians.
     #[serde(
         rename = "use_living_streets",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub use_living_streets: Option<f64>,
-    /// A measure of willingness to take track roads. Values near 0 attempt to avoid them, and values near 1 will favour them. Note that as some routes may be impossible without track roads, 0 does not guarantee avoidance of them. The default value is 0 for automobiles, busses, and trucks; and 0.5 for all other costing modes.
+    /// A measure of willingness to take track roads. Values near 0 attempt to avoid them, and
+    /// values near 1 will favour them. Note that as some routes may be impossible without track
+    /// roads, 0 does not guarantee avoidance of them. The default value is 0 for automobiles,
+    /// busses, and trucks; and 0.5 for all other costing modes.
     #[serde(
         rename = "use_tracks",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub use_tracks: Option<f64>,
-    /// A measure of willingness to take tackle hills. Values near 0 attempt to avoid hills and steeper grades even if it means a longer route, and values near 1 indicates that the user does not fear them. Note that as some routes may be impossible without hills, 0 does not guarantee avoidance of them.
+    /// A measure of willingness to take tackle hills. Values near 0 attempt to avoid hills and
+    /// steeper grades even if it means a longer route, and values near 1 indicates that the user
+    /// does not fear them. Note that as some routes may be impossible without hills, 0 does not
+    /// guarantee avoidance of them.
     #[serde(rename = "use_hills", default, skip_serializing_if = "Option::is_none")]
     pub use_hills: Option<f64>,
-    /// A measure of preference for streets that are lit. 0 indicates indifference toward lit streets, and 1 indicates that unlit streets should be avoided. Note that even with values near 1, there is no guarantee that the returned route will include lit segments.
+    /// A measure of preference for streets that are lit. 0 indicates indifference toward lit
+    /// streets, and 1 indicates that unlit streets should be avoided. Note that even with values
+    /// near 1, there is no guarantee that the returned route will include lit segments.
     #[serde(rename = "use_lit", default, skip_serializing_if = "Option::is_none")]
     pub use_lit: Option<f64>,
-    /// A penalty applied to transitions to service roads. This penalty can be used to reduce the likelihood of suggesting a route with service roads unless absolutely necessary. The default penalty is 15 for cars, busses, motor scooters, and motorcycles; and zero for others.
+    /// A penalty applied to transitions to service roads. This penalty can be used to reduce the
+    /// likelihood of suggesting a route with service roads unless absolutely necessary. The default
+    /// penalty is 15 for cars, busses, motor scooters, and motorcycles; and zero for others.
     #[serde(
         rename = "service_penalty",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub service_penalty: Option<i64>,
-    /// A factor that multiplies the cost when service roads are encountered. The default is 1.2 for cars and busses, and 1 for trucks, motor scooters, and motorcycles.
+    /// A factor that multiplies the cost when service roads are encountered. The default is 1.2 for
+    /// cars and busses, and 1 for trucks, motor scooters, and motorcycles.
     #[serde(
         rename = "service_factor",
         default,
@@ -106,7 +122,8 @@ pub struct PedestrianCostingOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub max_hiking_difficulty: Option<i64>,
-    /// The estimated cost (in seconds) to rent a bicycle from a sharing station in `bikeshare` mode.
+    /// The estimated cost (in seconds) to rent a bicycle from a sharing station in `bikeshare`
+    /// mode.
     #[serde(
         rename = "bss_rent_cost",
         default,
@@ -122,7 +139,8 @@ pub struct PedestrianCostingOptions {
     pub bss_rent_penalty: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::PedestrianType>,
-    /// Maximum total walking distance (in meters). Defaults to 100,000 for foot, 10,000 for wheelchair.
+    /// Maximum total walking distance (in meters). Defaults to 100,000 for foot, 10,000 for
+    /// wheelchair.
     #[serde(
         rename = "max_distance",
         default,
@@ -132,7 +150,10 @@ pub struct PedestrianCostingOptions {
     /// Maximum grade (steepness) as a percentage. Defaults to 90 for foot, 12 for wheelchair.
     #[serde(rename = "max_grade", default, skip_serializing_if = "Option::is_none")]
     pub max_grade: Option<i64>,
-    /// A factor that modifies the cost when transitioning between travel modes.  Setting this value higher than 1 will avoid walking, while setting it lower than 1 will prefer walking.
+    /// A factor that modifies the cost when transitioning between travel modes.
+    ///
+    /// Setting this value higher than 1 will avoid walking, while setting it lower than 1 will
+    /// prefer walking.
     #[serde(
         rename = "mode_factor",
         default,

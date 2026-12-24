@@ -15,10 +15,12 @@ pub struct OsrmStepManeuver {
         skip_serializing_if = "Option::is_none"
     )]
     pub instruction: Option<String>,
-    /// The clockwise angle from true north to the direction of travel immediately before the maneuver.
+    /// The clockwise angle from true north to the direction of travel immediately before the
+    /// maneuver.
     #[serde(rename = "bearing_before")]
     pub bearing_before: i64,
-    /// The clockwise angle from true north to the direction of travel immediately after the maneuver.
+    /// The clockwise angle from true north to the direction of travel immediately after the
+    /// maneuver.
     #[serde(rename = "bearing_after")]
     pub bearing_after: i64,
     #[serde(rename = "type")]

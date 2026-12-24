@@ -13,7 +13,9 @@ pub struct MapMatchWaypoint {
     pub lon: f64,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::WaypointType>,
-    /// The timestamp of the waypoint, in seconds. This can inform the map matching algorithm about when the point was measured. A UNIX timestamp, or any increasing integer sequence measuring seconds from some reference point can be used.
+    /// The timestamp of the waypoint, in seconds. This can inform the map matching algorithm about
+    /// when the point was measured. A UNIX timestamp, or any increasing integer sequence measuring
+    /// seconds from some reference point can be used.
     #[serde(rename = "time", default, skip_serializing_if = "Option::is_none")]
     pub time: Option<i64>,
 }

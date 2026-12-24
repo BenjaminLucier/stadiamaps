@@ -2,11 +2,14 @@
 
 use crate::models;
 
-/// OpenStreetMap-specific additional fields.  These values are exactly as they appear in the associated OSM tag.
+/// OpenStreetMap-specific additional fields.
+///
+/// These values are exactly as they appear in the associated OSM tag.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct OpenStreetMapAddendum {
-    /// The principal brand of goods/services sold at a place, or the common identity for individually owned and operated stores.
+    /// The principal brand of goods/services sold at a place, or the common identity for
+    /// individually owned and operated stores.
     #[serde(rename = "brand", default, skip_serializing_if = "Option::is_none")]
     pub brand: Option<String>,
     /// IATA airport code.
@@ -15,14 +18,19 @@ pub struct OpenStreetMapAddendum {
     /// ICAO airport code.
     #[serde(rename = "icao", default, skip_serializing_if = "Option::is_none")]
     pub icao: Option<String>,
-    /// The opening hours of the place, in the OSM Opening Hours specification.  See https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification for details.
+    /// The opening hours of the place, in the OSM Opening Hours specification.
+    ///
+    /// See https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification for details.
     #[serde(
         rename = "opening_hours",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub opening_hours: Option<String>,
-    /// The company, corp, person, or other entity directly in charge of operating something.  This is often used for public transport, hotels, restaurants, and postal services. See https://wiki.openstreetmap.org/wiki/Key:operator for details
+    /// The company, corp, person, or other entity directly in charge of operating something.
+    ///
+    /// This is often used for public transport, hotels, restaurants, and postal services. See
+    /// https://wiki.openstreetmap.org/wiki/Key:operator for details
     #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
     pub operator: Option<String>,
     #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]

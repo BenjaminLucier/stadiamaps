@@ -7,7 +7,8 @@ use crate::models;
 pub struct GeocodeResponse {
     #[serde(rename = "geocoding")]
     pub geocoding: models::GeocodingObject,
-    /// An array of 4 floating point numbers representing the (W, S, E, N) extremes of the features found.
+    /// An array of 4 floating point numbers representing the (W, S, E, N) extremes of the features
+    /// found.
     #[serde(rename = "bbox", default, skip_serializing_if = "Option::is_none")]
     pub bbox: Option<[f64; 4]>,
     #[serde(rename = "features")]

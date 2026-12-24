@@ -2,18 +2,26 @@
 
 use crate::models;
 
-/// The GeoJSON response envelope.  This is parameterized over the feature properties type to allow for changes between versions.
+/// The GeoJSON response envelope.
+///
+/// This is parameterized over the feature properties type to allow for changes between
+/// versions.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
 pub struct GeocodeResponseEnvelopePropertiesV2 {
-    /// The geographic bounding box covering all features in the result set.  This is empty for autocomplete results.
+    /// The geographic bounding box covering all features in the result set.
+    ///
+    /// This is empty for autocomplete results.
     #[serde(rename = "bbox", default, skip_serializing_if = "Option::is_none")]
     pub bbox: Option<[f64; 4]>,
     #[serde(rename = "features")]
     pub features: Vec<models::FeaturePropertiesV2>,
     #[serde(rename = "geocoding")]
     pub geocoding: models::GeocodingMeta,
-    /// The GeoJSON object type as defined in RFC 7946.  NOTE: This is always FeatureCollection, as the response envelope is designed to hold multiple results.
+    /// The GeoJSON object type as defined in RFC 7946.
+    ///
+    /// NOTE: This is always FeatureCollection, as the response envelope is designed to hold
+    /// multiple results.
     #[serde(rename = "type")]
     pub r#type: String,
 }

@@ -25,7 +25,9 @@ pub struct TraceEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_percent_along: Option<f64>,
-    /// The speed for traversing this edge in the requested distance units per hour. It is calculated using the routing profile, costing options, and traffic sources enabled for the request.
+    /// The speed for traversing this edge in the requested distance units per hour. It is
+    /// calculated using the routing profile, costing options, and traffic sources enabled for the
+    /// request.
     #[serde(rename = "speed", default, skip_serializing_if = "Option::is_none")]
     pub speed: Option<i64>,
     #[serde(
@@ -168,28 +170,35 @@ pub struct TraceEdge {
     /// The edge's curvature factor.
     #[serde(rename = "curvature", default, skip_serializing_if = "Option::is_none")]
     pub curvature: Option<i64>,
-    /// The weighted grade factor. The weighted grade is derived from elevation data. It is a measure used for hill avoidance in routing - sort of a relative energy use along an edge. But since an edge can possibly go up and down over several hills, it might not equate to what you would normally think of as grade.
+    /// The weighted grade factor. The weighted grade is derived from elevation data. It is a
+    /// measure used for hill avoidance in routing - sort of a relative energy use along an edge.
+    /// But since an edge can possibly go up and down over several hills, it might not equate to
+    /// what you would normally think of as grade.
     #[serde(
         rename = "weighted_grade",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub weighted_grade: Option<f64>,
-    /// The maximum upward slope. A value of 32768 indicates no elevation data is available for this edge.
+    /// The maximum upward slope. A value of 32768 indicates no elevation data is available for this
+    /// edge.
     #[serde(
         rename = "max_upward_grade",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub max_upward_grade: Option<i64>,
-    /// The maximum downward slope. A value of 32768 indicates no elevation data is available for this edge.
+    /// The maximum downward slope. A value of 32768 indicates no elevation data is available for
+    /// this edge.
     #[serde(
         rename = "max_downward_grade",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub max_downward_grade: Option<i64>,
-    /// The mean elevation along the edge. Units are meters by default. If the `units` are specified as miles, then the mean elevation is returned in feet. A value of 32768 indicates no elevation data is available for this edge.
+    /// The mean elevation along the edge. Units are meters by default. If the `units` are specified
+    /// as miles, then the mean elevation is returned in feet. A value of 32768 indicates no
+    /// elevation data is available for this edge.
     #[serde(
         rename = "mean_elevation",
         default,
@@ -209,14 +218,29 @@ pub struct TraceEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub cycle_lane: Option<models::TraceEdgeCycleLane>,
-    /// The type of bicycle network, if any. This is an integer comprised of constants bitwise or'd together. For example, a route that's part of both a local and mountain network would have a value of 12.  * 1 - National * 2 - Regional * 4 - Local * 8 - Mountain
+    /// The type of bicycle network, if any. This is an integer comprised of constants bitwise or'd
+    /// together. For example, a route that's part of both a local and mountain network would have a
+    /// value of 12.
+    ///
+    /// * 1 - National
+    /// * 2 - Regional
+    /// * 4 - Local
+    /// * 8 - Mountain
     #[serde(
         rename = "bicycle_network",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub bicycle_network: Option<i64>,
-    /// The difficulty of the hiking trail according to the SAC scale.  * 0 - No Sac Scale * 1 - Hiking * 2 - Mountain hiking * 3 - Demanding mountain hiking * 4 - Alpine hiking * 5 - Demanding alpine hiking * 6 - Difficult alpine hiking
+    /// The difficulty of the hiking trail according to the SAC scale.
+    ///
+    /// * 0 - No Sac Scale
+    /// * 1 - Hiking
+    /// * 2 - Mountain hiking
+    /// * 3 - Demanding mountain hiking
+    /// * 4 - Alpine hiking
+    /// * 5 - Demanding alpine hiking
+    /// * 6 - Difficult alpine hiking
     #[serde(rename = "sac_scale", default, skip_serializing_if = "Option::is_none")]
     pub sac_scale: Option<i64>,
     #[serde(rename = "sidewalk", default, skip_serializing_if = "Option::is_none")]
@@ -232,7 +256,9 @@ pub struct TraceEdge {
         skip_serializing_if = "Option::is_none"
     )]
     pub speed_limit: Option<models::SpeedLimit>,
-    /// The truck speed of this edge in `units`/hr, in terms of average/free-flow speed for routing purposes. This is affected by any number of factors such as the road service, vehicle type, etc. and not just the posted speed limits.
+    /// The truck speed of this edge in `units`/hr, in terms of average/free-flow speed for routing
+    /// purposes. This is affected by any number of factors such as the road service, vehicle type,
+    /// etc. and not just the posted speed limits.
     #[serde(
         rename = "truck_speed",
         default,

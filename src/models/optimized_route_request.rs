@@ -15,28 +15,33 @@ pub struct OptimizedRouteRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub directions_type: Option<models::DirectionsType>,
-    /// Optionally includes helpful banners with timing information for turn-by-turn navigation. This is only available in the OSRM format.
+    /// Optionally includes helpful banners with timing information for turn-by-turn navigation.
+    /// This is only available in the OSRM format.
     #[serde(
         rename = "banner_instructions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub banner_instructions: Option<bool>,
-    /// Optionally includes voice instructions with timing information for turn-by-turn navigation. This is only available in the OSRM format.
+    /// Optionally includes voice instructions with timing information for turn-by-turn navigation.
+    /// This is only available in the OSRM format.
     #[serde(
         rename = "voice_instructions",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_instructions: Option<bool>,
-    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The OSRM format always includes lane data.
+    /// Includes turn-lane guidance on maneuvers in the default JSON format, where available. The
+    /// OSRM format always includes lane data.
     #[serde(
         rename = "turn_lanes",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub turn_lanes: Option<bool>,
-    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON format. The OSRM format always includes an `admins` array on each leg and includes `admin_index` on intersections by default. It omits the `admin_crossings` array.
+    /// Includes administrative regions and boundary crossings in leg summaries in the default JSON
+    /// format. The OSRM format always includes an `admins` array on each leg and includes
+    /// `admin_index` on intersections by default. It omits the `admin_crossings` array.
     #[serde(
         rename = "admin_crossings",
         default,
@@ -54,7 +59,8 @@ pub struct OptimizedRouteRequest {
     /// An identifier to disambiguate requests (echoed by the server).
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    /// The list of locations. The first and last are assumed to be the start and end points, and all intermediate points are locations that you want to visit along the way.
+    /// The list of locations. The first and last are assumed to be the start and end points, and
+    /// all intermediate points are locations that you want to visit along the way.
     #[serde(rename = "locations")]
     pub locations: Vec<models::Coordinate>,
     #[serde(rename = "costing")]
@@ -67,14 +73,26 @@ pub struct OptimizedRouteRequest {
     pub costing_options: Option<models::CostingOptions>,
     #[serde(rename = "date_time", default, skip_serializing_if = "Option::is_none")]
     pub date_time: Option<models::TimeConstraintV1>,
-    /// If greater than zero, attempts to include elevation along the route at regular intervals. The "native" internal resolution is 30m, so we recommend you use this when possible. This number is interpreted as either meters or feet depending on the unit parameter.  Elevation for route sections containing a bridge or tunnel is interpolated linearly. This doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp artifacts from the surrounding terrain. This functionality is unique to the routing endpoints and is not available via the elevation API.  NOTE: This has no effect on the OSRM response format.
+    /// If greater than zero, attempts to include elevation along the route at regular intervals.
+    /// The "native" internal resolution is 30m, so we recommend you use this when possible. This
+    /// number is interpreted as either meters or feet depending on the unit parameter.
+    ///
+    /// Elevation for route sections containing a bridge or tunnel is interpolated linearly. This
+    /// doesn't always match the true elevation of the bridge/tunnel, but it prevents sharp
+    /// artifacts from the surrounding terrain. This functionality is unique to the routing
+    /// endpoints and is not available via the elevation API.
+    ///
+    /// NOTE: This has no effect on the OSRM response format.
     #[serde(
         rename = "elevation_interval",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub elevation_interval: Option<f64>,
-    /// Adjusts the cost of traversing roads matched to each input line. Factors above 1 discourage traversal. Factors below 1 favor traversal where the backend permits them. An omitted factor defaults to 1. Current road closures can affect how Valhalla matches line endpoints, regardless of the request's traffic profile.
+    /// Adjusts the cost of traversing roads matched to each input line. Factors above 1 discourage
+    /// traversal. Factors below 1 favor traversal where the backend permits them. An omitted factor
+    /// defaults to 1. Current road closures can affect how Valhalla matches line endpoints,
+    /// regardless of the request's traffic profile.
     #[serde(
         rename = "linear_cost_factors",
         default,
