@@ -106,6 +106,54 @@ async fn each_error_shape_gives_its_message() {
 }
 
 #[tokio::test]
+async fn an_error_body_that_is_not_json_keeps_the_status() {
+    for (status, body) in [
+        (502, "<html>Bad Gateway</html>"),
+        (500, ""),
+        (429, "slow down"),
+    ] {
+        let server = MockServer::start().await;
+        Mock::given(any())
+            .respond_with(ResponseTemplate::new(status).set_body_string(body))
+            .mount(&server)
+            .await;
+        let client = Client::builder(API_KEY)
+            .base_url(server.uri())
+            .build()
+            .unwrap();
+
+        let err = client.tz_lookup(&seoul()).await.unwrap_err();
+        assert_eq!(err.status(), Some(status));
+        assert!(
+            err.to_string().ends_with("no error details"),
+            "{body:?} gave {err}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn a_redirect_to_another_host_does_not_get_the_key() {
+    let (other, _) = answering(500, json!({})).await;
+    let server = MockServer::start().await;
+    Mock::given(any())
+        .respond_with(ResponseTemplate::new(307).insert_header("location", other.uri()))
+        .mount(&server)
+        .await;
+    let client = Client::builder(API_KEY)
+        .base_url(server.uri())
+        .build()
+        .unwrap();
+
+    client.tz_lookup(&seoul()).await.unwrap_err();
+    assert!(
+        !only_request(&other)
+            .await
+            .headers
+            .contains_key("authorization")
+    );
+}
+
+#[tokio::test]
 async fn a_rate_limit_says_how_long_to_wait() {
     let server = MockServer::start().await;
     Mock::given(any())
