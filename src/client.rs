@@ -37,7 +37,7 @@ pub struct Client {
 impl fmt::Debug for Client {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Client")
-            .field("base_url", &without_credentials(&self.base_url))
+            .field("base_url", &self.base_url.as_str())
             .finish_non_exhaustive()
     }
 }
@@ -128,8 +128,8 @@ pub struct ClientBuilder {
 
 impl fmt::Debug for ClientBuilder {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let base_url = parse_base_url(&self.base_url)
-            .map_or_else(|_| "[invalid]".to_owned(), |url| without_credentials(&url));
+        let base_url =
+            parse_base_url(&self.base_url).map_or_else(|_| "[invalid]".to_owned(), String::from);
         f.debug_struct("ClientBuilder")
             .field("api_key", &self.api_key)
             .field("base_url", &base_url)
@@ -158,7 +158,8 @@ impl ClientBuilder {
     /// # Errors
     ///
     /// [`Error::InvalidInput`] if the API key is empty or can't be sent in a header, if the base
-    /// URL isn't an http(s) URL, or if the HTTP client can't be built.
+    /// URL isn't an http(s) URL or has a username or password, or if the HTTP client can't be
+    /// built.
     pub fn build(self) -> Result<Client> {
         let api_key = self.api_key.expose_secret();
         if api_key.is_empty() {
@@ -189,6 +190,12 @@ fn parse_base_url(raw: &str) -> Result<Url> {
     if !matches!(url.scheme(), "http" | "https") {
         return Err(Error::InvalidInput("the base URL must be http(s)".into()));
     }
+    // reqwest would send them in a second `Authorization` header, next to the API key's.
+    if !url.username().is_empty() || url.password().is_some() {
+        return Err(Error::InvalidInput(
+            "the base URL can't have a username or password".into(),
+        ));
+    }
     if !url.path().ends_with('/') {
         let path = format!("{}/", url.path());
         url.set_path(&path);
@@ -196,13 +203,4 @@ fn parse_base_url(raw: &str) -> Result<Url> {
     url.set_query(None);
     url.set_fragment(None);
     Ok(url)
-}
-
-/// The URL without the username and password that one for a proxy can hold.
-fn without_credentials(url: &Url) -> String {
-    let mut url = url.clone();
-    // These only fail for a URL that can't have credentials.
-    let _ = url.set_username("");
-    let _ = url.set_password(None);
-    url.into()
 }
