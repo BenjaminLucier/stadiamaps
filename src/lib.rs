@@ -24,8 +24,8 @@
 //! [`GeocodingApi`] shows how.
 //!
 //! The types in [`models`] are generated from Stadia's `OpenAPI` spec. They are `non_exhaustive`:
-//! create them with `new`, then set the optional fields. [`SPEC_VERSION`] is the version of the spec
-//! this release was built from; each release's changelog names it too.
+//! create them with `new`, then set the optional fields. [`SPEC_VERSION`] is the version of the
+//! spec this release was built from; each release's changelog names it too.
 //!
 //! # Features
 //!

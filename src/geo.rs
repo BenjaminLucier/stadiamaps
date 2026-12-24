@@ -55,9 +55,9 @@ impl RouteLeg {
 }
 
 impl IsochroneFeature {
-    /// Converts [`geometry`](Self::geometry): a `Polygon` or a `LineString` for a contour, depending
-    /// on [`polygons`](crate::models::IsochroneRequest::polygons), and a `Point` or a `MultiPoint`
-    /// for the locations that `show_locations` adds.
+    /// Converts [`geometry`](Self::geometry): a `Polygon` or a `LineString` for a contour,
+    /// depending on [`polygons`](crate::models::IsochroneRequest::polygons), and a `Point` or a
+    /// `MultiPoint` for the locations that `show_locations` adds.
     ///
     /// # Errors
     ///
