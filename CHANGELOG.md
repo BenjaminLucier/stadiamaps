@@ -6,6 +6,19 @@ All notable changes to this crate are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.1](https://github.com/BenjaminLucier/stadiamaps/compare/v0.2.0...v0.2.1) - 2026-12-24
+
+### Fixed
+
+- keep the spec's tables, lists and paragraphs in the model docs ([#13](https://github.com/BenjaminLucier/stadiamaps/pull/13))
+- hide credentials in the base URL from Debug output ([#12](https://github.com/BenjaminLucier/stadiamaps/pull/12))
+
+### Other
+
+- cover non-JSON errors, redirects to another host and polyline round trips ([#15](https://github.com/BenjaminLucier/stadiamaps/pull/15))
+- wrap the hand-written lines over 100 columns ([#14](https://github.com/BenjaminLucier/stadiamaps/pull/14))
+- *(deps)* bump tokio from 1.54.1 to 1.54.2 in the cargo group ([#10](https://github.com/BenjaminLucier/stadiamaps/pull/10))
+
 ## [0.2.0](https://github.com/BenjaminLucier/stadiamaps/compare/v0.1.0...v0.2.0) - 2026-12-17
 
 ### Added
