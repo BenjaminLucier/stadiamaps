@@ -59,18 +59,33 @@ fn debug_output_hides_the_key() {
 }
 
 #[test]
-fn debug_output_hides_credentials_in_the_base_url() {
+fn a_base_url_with_credentials_is_rejected_without_showing_them() {
     for base_url in [
-        "https://user:hunter2@proxy.example/api?token=hunter2",
+        "https://user:hunter2@proxy.example/api",
+        "https://hunter2@proxy.example/api",
+        "https://:hunter2@proxy.example/api",
         "https://user:hunter2@not a host",
     ] {
         let builder = Client::builder(API_KEY).base_url(base_url);
         assert!(!format!("{builder:?}").contains("hunter2"));
-        if let Ok(client) = builder.build() {
-            let debug = format!("{client:?}");
-            assert!(!debug.contains("hunter2"));
-            assert!(debug.contains("https://proxy.example/api/"));
+        match builder.build() {
+            Err(err @ Error::InvalidInput(_)) => {
+                assert!(!format!("{err} {err:?}").contains("hunter2"));
+            }
+            other => panic!("{base_url}: {other:?}"),
         }
+    }
+}
+
+#[test]
+fn debug_output_hides_the_base_url_query() {
+    let builder = Client::builder(API_KEY).base_url("https://proxy.example/api?token=hunter2");
+    for debug in [
+        format!("{builder:?}"),
+        format!("{:?}", builder.build().unwrap()),
+    ] {
+        assert!(!debug.contains("hunter2"));
+        assert!(debug.contains("https://proxy.example/api/"));
     }
 }
 
