@@ -107,14 +107,29 @@ async fn each_error_shape_gives_its_message() {
 
 #[tokio::test]
 async fn an_error_body_that_is_not_json_keeps_the_status() {
-    for (status, body) in [
-        (502, "<html>Bad Gateway</html>"),
-        (500, ""),
-        (429, "slow down"),
+    let long = "é".repeat(500);
+    let cut = format!("{}…", "é".repeat(200));
+    for (status, body, content_type, expected) in [
+        (502, "<html>Bad Gateway</html>", "text/html", None),
+        (500, "", "text/plain", None),
+        (500, " \n", "text/plain", None),
+        (
+            429,
+            "slow down\n",
+            "text/plain; charset=utf-8",
+            Some("slow down"),
+        ),
+        (
+            429,
+            "error code: 1015",
+            "Text/Plain",
+            Some("error code: 1015"),
+        ),
+        (500, &long, "text/plain", Some(cut.as_str())),
     ] {
         let server = MockServer::start().await;
         Mock::given(any())
-            .respond_with(ResponseTemplate::new(status).set_body_string(body))
+            .respond_with(ResponseTemplate::new(status).set_body_raw(body, content_type))
             .mount(&server)
             .await;
         let client = Client::builder(API_KEY)
@@ -122,12 +137,14 @@ async fn an_error_body_that_is_not_json_keeps_the_status() {
             .build()
             .unwrap();
 
-        let err = client.tz_lookup(&seoul()).await.unwrap_err();
-        assert_eq!(err.status(), Some(status));
-        assert!(
-            err.to_string().ends_with("no error details"),
-            "{body:?} gave {err}"
-        );
+        match client.tz_lookup(&seoul()).await.unwrap_err() {
+            Error::Api {
+                status: got,
+                message,
+                ..
+            } => assert_eq!((got, message.as_deref()), (status, expected), "{body:?}"),
+            other => panic!("{other:?}"),
+        }
     }
 }
 
